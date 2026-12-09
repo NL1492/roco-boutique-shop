@@ -253,8 +253,19 @@ export async function loadUEPetInstance(packOrSpirit, basePath = './assets/spiri
   const fbRamp = Array.from({ length: 5 }, () => [0.014, 0.006, 0.036]);
   const ramp = olName ? outlineRamp(dump, olName) : fbRamp;
 
+  // Build exact set of texture stems declared in dump.json so we NEVER waste cross-ocean 404 requests!
+  const availableStems = new Set();
+  if (formMeta?.textures && typeof formMeta.textures === 'object') {
+    for (const rec of Object.values(formMeta.textures)) {
+      const f = rec?.file ? String(rec.file).split('/').pop() : '';
+      if (f) availableStems.add(f.replace(/\.png$/i, ''));
+    }
+  }
+  const hasKnownManifest = availableStems.size > 0;
+
   const resolveTex = async (stem, noMip = false) => {
     if (!stem) return null;
+    if (hasKnownManifest && !availableStems.has(stem)) return null;
     const file = `${encodeURIComponent(stem)}.png`;
     const url = texVaultDir
       ? await resolveVaultUrl(`${texVaultDir}/${file}`, `${texDir}/${file}`)
@@ -262,17 +273,10 @@ export async function loadUEPetInstance(packOrSpirit, basePath = './assets/spiri
     return loadRawTexture(url, noMip);
   };
 
-  const [glassyMain, glassyStar, interiorShared] = await Promise.all([
-    resolveTex(Glassy.GLASSY_TEX.main),
-    resolveTex(Glassy.GLASSY_TEX.star),
-    resolveTex(Glassy.INTERIOR_TEX),
-  ]);
-  if (glassyMain) shared.uGlassyMain.value = glassyMain;
-  if (glassyStar) shared.uGlassyStar.value = glassyStar;
-
-  const faceMeshes = [];
-  const outlineMeshes = [];
-
+  // Pre-analyze ALL meshes synchronously first, then fire ALL texture downloads in ONE parallel batch!
+  // (Eliminates 8-15 sequential round-trips per pet -> 1 single parallel round-trip!)
+  const interiorPromise = resolveTex(Glassy.INTERIOR_TEX);
+  const meshPlans = [];
   for (const mesh of meshes) {
     const name = mesh.userData.rkName;
     if (!name) continue;
@@ -289,14 +293,13 @@ export async function loadUEPetInstance(packOrSpirit, basePath = './assets/spiri
       bounds,
       materialNames: names,
     });
-
     const native = analyzeFamily(dump, name);
     const translucent = native ? native.transparent : a.translucent;
-    const nativeTex = native ? await Promise.all(native.textures.map(s => resolveTex(s, true))) : [];
     const outline = readOutline(dump, name, bindHeight);
-    const outlineTex = outline.id ? await resolveTex(outline.id, false) : null;
 
-    const [baseTex, maskTex, matcapTex, starTex, flowTex, effMaskTex, effNoiseTex, cauTex] = await Promise.all([
+    const texBundlePromise = Promise.all([
+      native ? Promise.all(native.textures.map(s => resolveTex(s, true))) : Promise.resolve([]),
+      outline.id ? resolveTex(outline.id, false) : Promise.resolve(null),
       resolveTex(a.stems.base, false),
       resolveTex(a.stems.mask, false),
       resolveTex(a.stems.matcap, false),
@@ -306,6 +309,21 @@ export async function loadUEPetInstance(packOrSpirit, basePath = './assets/spiri
       resolveTex(a.stems.effectNoise, true),
       resolveTex(a.stems.water, false),
     ]);
+
+    meshPlans.push({ mesh, name, isMeshFace, slot, geo, bounds, centerGeo, a, native, translucent, outline, texBundlePromise });
+  }
+
+  const [interiorShared, ...resolvedBundles] = await Promise.all([
+    interiorPromise,
+    ...meshPlans.map(p => p.texBundlePromise),
+  ]);
+
+  const faceMeshes = [];
+  const outlineMeshes = [];
+
+  for (let pi = 0; pi < meshPlans.length; pi++) {
+    const { mesh, name, isMeshFace, slot, geo, bounds, centerGeo, a, native, translucent, outline } = meshPlans[pi];
+    const [nativeTex, outlineTex, baseTex, maskTex, matcapTex, starTex, flowTex, effMaskTex, effNoiseTex, cauTex] = resolvedBundles[pi];
 
     const uniforms = {
       ...packUniforms(a.uniforms),

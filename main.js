@@ -5,11 +5,11 @@ import { createMaterialFactory } from './game-materials.js';
 import { PostProcessing } from './postprocessing.js?v=15';
 import { getPackById, getSpiritById, loadAllSpirits, getAllSpiritsCount, getFoilMeta } from './pack-catalog.js?v=5';
 import { initArcShop } from './arc-shop.js?v=12';
-import { initBackpackUI } from './backpack-ui.js?v=32';
-import { createSpiritInspectStage } from './spirit-3d.js?v=14';
+import { initBackpackUI } from './backpack-ui.js?v=33';
+import { createSpiritInspectStage } from './spirit-3d.js?v=15';
 import { initMusicPlayer } from './music-player.js?v=4';
 import { initStargatePhotoWall } from './photo-wall.js?v=3';
-import { initShopPet } from './shop-pet.js?v=6';
+import { initShopPet } from './shop-pet.js?v=7';
 import { loadProtectedGLB } from './asset-vault.js?v=2';
 
 const canvas = document.getElementById('scene');

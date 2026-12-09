@@ -330,10 +330,11 @@
 .pcf-card-glare {
   position: absolute;
   inset: 0;
+  z-index: 9;
   border-radius: 14px;
   pointer-events: none;
   background:
-    radial-gradient(circle at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.34), rgba(140, 224, 255, 0.12) 28%, transparent 62%);
+    radial-gradient(circle at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.16), rgba(230, 244, 255, 0.04) 30%, transparent 60%);
   mix-blend-mode: screen;
 }
 
