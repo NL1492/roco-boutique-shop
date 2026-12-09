@@ -1,21 +1,24 @@
 /**
- * Roco Asset Vault Client (Plan B: Cloudflare Worker + AES-256-GCM .rkbin)
+ * Roco Asset Vault Client (Plan B: Cloudflare Worker + AES-256-GCM .rkbin + Persistent Ciphertext Cache)
  *
  * - In local dev (DEPLOY_CONFIG.workerBaseUrl === ''), loads normal local URLs transparently.
  * - In production (GitHub Pages -> Cloudflare Worker), obtains a short-lived signed session
- *   token + session-masked AES-256-GCM key in memory, fetches encrypted `.rkbin` binaries,
+ *   token + session-masked AES-256-GCM key in memory, fetches encrypted `.rkbin` binaries
+ *   (with persistent CacheStorage caching of CIPHERTEXT ONLY, never plaintext .glb!),
  *   and decrypts them directly into ArrayBuffers for Three.js GLTFLoader.parseAsync().
  */
-import { DEPLOY_CONFIG } from './deploy-config.js';
+import { DEPLOY_CONFIG } from './deploy-config.js?v=2';
 
 const MAGIC_0 = 0x52; // 'R'
 const MAGIC_1 = 0x4b; // 'K'
 const MAGIC_2 = 0x33; // '3'
 const MAGIC_3 = 0x44; // 'D'
 const FORMAT_VER = 0x01;
+const CACHE_NAME = 'roco-vault-enc-v1';
 
 let sessionState = null; // { token, expMs, cryptoKey }
 let sessionPromise = null;
+let cacheHandlePromise = null;
 
 export function isVaultEnabled() {
   return Boolean(DEPLOY_CONFIG.workerBaseUrl && DEPLOY_CONFIG.workerBaseUrl.trim());
@@ -23,6 +26,46 @@ export function isVaultEnabled() {
 
 function getWorkerBase() {
   return DEPLOY_CONFIG.workerBaseUrl.trim().replace(/\/+$/, '');
+}
+
+function getVaultCache() {
+  if (typeof caches === 'undefined') return Promise.resolve(null);
+  if (!cacheHandlePromise) {
+    cacheHandlePromise = caches.open(CACHE_NAME).catch(() => null);
+  }
+  return cacheHandlePromise;
+}
+
+function cacheKeyFor(cleanPath) {
+  return `https://roco-vault-cache.local/${cleanPath}`;
+}
+
+async function readCachedBuffer(cleanPath) {
+  try {
+    const cache = await getVaultCache();
+    if (!cache) return null;
+    const hit = await cache.match(cacheKeyFor(cleanPath));
+    if (!hit) return null;
+    return await hit.arrayBuffer();
+  } catch {
+    return null;
+  }
+}
+
+async function writeCachedBuffer(cleanPath, arrayBuffer, contentType = 'application/octet-stream') {
+  try {
+    const cache = await getVaultCache();
+    if (!cache) return;
+    await cache.put(
+      cacheKeyFor(cleanPath),
+      new Response(arrayBuffer.slice(0), {
+        status: 200,
+        headers: { 'Content-Type': contentType },
+      })
+    );
+  } catch {
+    // Ignore quota or private-mode errors
+  }
 }
 
 function base64ToBytes(b64) {
@@ -128,7 +171,6 @@ async function fetchWithProgress(url, onProgress) {
 
 /**
  * Resolve a non-GLB asset URL (JSON / PNG texture) for either local dev or Worker vault.
- * `vaultPath` example: "pets/<dir>/dump.json" or "pets/<dir>/forms/<asset>/tex/foo.png"
  */
 export async function resolveVaultUrl(vaultPath, localFallbackUrl) {
   if (!isVaultEnabled()) return localFallbackUrl;
@@ -138,13 +180,54 @@ export async function resolveVaultUrl(vaultPath, localFallbackUrl) {
 }
 
 /**
+ * Fetch & parse a JSON asset (e.g. pet dump.json) with persistent CacheStorage support in prod.
+ */
+export async function fetchProtectedJson({ vaultPath, localUrl }) {
+  if (!isVaultEnabled()) {
+    const r = await fetch(localUrl);
+    if (!r.ok) throw new Error(`JSON ${r.status}`);
+    return r.json();
+  }
+  const sess = await ensureSession();
+  const cleanPath = vaultPath.replace(/^\/+/, '');
+  const cachedBuf = await readCachedBuffer(cleanPath);
+  if (cachedBuf) {
+    try {
+      return JSON.parse(new TextDecoder().decode(cachedBuf));
+    } catch {
+      // Corrupt cache entry -> fall through to network
+    }
+  }
+  const url = `${getWorkerBase()}/api/asset/${cleanPath}?t=${encodeURIComponent(sess.token)}`;
+  const buf = await fetchWithProgress(url);
+  writeCachedBuffer(cleanPath, buf, 'application/json; charset=utf-8');
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+
+async function fetchAndDecryptRkbin(vaultPath, onProgress) {
+  const sess = await ensureSession();
+  const cleanPath = vaultPath.replace(/^\/+/, '');
+
+  // 1. Try persistent ciphertext cache (0 network latency on repeat visits!)
+  const cachedEnc = await readCachedBuffer(cleanPath);
+  if (cachedEnc) {
+    try {
+      if (onProgress) onProgress(cachedEnc.byteLength, cachedEnc.byteLength);
+      return await decryptRkbin(cachedEnc, sess.cryptoKey);
+    } catch {
+      // Key rotated or stale entry -> re-fetch from Worker
+    }
+  }
+
+  // 2. Fetch encrypted .rkbin from Cloudflare Worker -> cache ciphertext -> decrypt in memory
+  const url = `${getWorkerBase()}/api/asset/${cleanPath}?t=${encodeURIComponent(sess.token)}`;
+  const encBuf = await fetchWithProgress(url, onProgress);
+  writeCachedBuffer(cleanPath, encBuf, 'application/octet-stream');
+  return decryptRkbin(encBuf, sess.cryptoKey);
+}
+
+/**
  * Load & parse a GLB model either from local URL (dev) or encrypted .rkbin via Cloudflare Worker (prod).
- *
- * @param {object} opts
- * @param {import('./lib/GLTFLoader.js').GLTFLoader} opts.loader
- * @param {string} opts.vaultPath     Path inside R2/Private repo WITHOUT leading slash, ending in `.rkbin`
- * @param {string} opts.localUrl      Local development URL (ending in `.glb`)
- * @param {(loaded:number, total:number)=>void} [opts.onProgress]
  */
 export async function loadProtectedGLB({ loader, vaultPath, localUrl, onProgress }) {
   if (!isVaultEnabled()) {
@@ -160,16 +243,12 @@ export async function loadProtectedGLB({ loader, vaultPath, localUrl, onProgress
     });
   }
 
-  const sess = await ensureSession();
-  const cleanPath = vaultPath.replace(/^\/+/, '');
-  const url = `${getWorkerBase()}/api/asset/${cleanPath}?t=${encodeURIComponent(sess.token)}`;
-  const encBuf = await fetchWithProgress(url, onProgress);
-  const plainBuf = await decryptRkbin(encBuf, sess.cryptoKey);
+  const plainBuf = await fetchAndDecryptRkbin(vaultPath, onProgress);
   return loader.parseAsync(plainBuf, '');
 }
 
 /**
- * Fetch raw ArrayBuffer of a protected GLB (for caching in spirit-3d.js before parseAsync).
+ * Fetch raw decrypted ArrayBuffer of a protected GLB (for caching in spirit-3d.js before parseAsync).
  */
 export async function fetchProtectedGLBBuffer({ vaultPath, localUrl }) {
   if (!isVaultEnabled()) {
@@ -177,9 +256,5 @@ export async function fetchProtectedGLBBuffer({ vaultPath, localUrl }) {
     if (!r.ok) throw new Error(`GLB ${r.status}`);
     return r.arrayBuffer();
   }
-  const sess = await ensureSession();
-  const cleanPath = vaultPath.replace(/^\/+/, '');
-  const url = `${getWorkerBase()}/api/asset/${cleanPath}?t=${encodeURIComponent(sess.token)}`;
-  const encBuf = await fetchWithProgress(url);
-  return decryptRkbin(encBuf, sess.cryptoKey);
+  return fetchAndDecryptRkbin(vaultPath);
 }

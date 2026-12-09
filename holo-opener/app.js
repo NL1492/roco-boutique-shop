@@ -1,5 +1,5 @@
 import { getPackById, drawPackCards, loadAllSpirits } from '../pack-catalog.js?v=5';
-import { createCard3DStage, createSpiritInspectStage } from '../spirit-3d.js?v=13';
+import { createCard3DStage, createSpiritInspectStage, preloadSpiritAssets } from '../spirit-3d.js?v=14';
 
 const $ = s => document.querySelector(s);
 const scene = $('#scene'), pack = $('#pack'), flap = $('#flap'), hit = $('#hit'), ground = $('#ground');
@@ -118,6 +118,9 @@ function enter(packId) {
 
   activePack = getPackById(packId);
   drawnCards = drawPackCards(activePack.id);
+
+  // Immediately start background downloading & decrypting all 5 3D spirits while user tears the foil pack!
+  preloadSpiritAssets(drawnCards);
 
   // Preload fallback 2D spirit images only when present
   for (const d of drawnCards) {

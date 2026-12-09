@@ -8,7 +8,7 @@ import { alternateUvAttribute } from './pet-engine/geometry.js';
 import * as Face from './pet-engine/face.js';
 import { analyzeFamily, readOutline } from './pet-engine/families.js';
 import * as Glassy from './pet-engine/glassy.js';
-import { fetchProtectedGLBBuffer, resolveVaultUrl, isVaultEnabled } from './asset-vault.js?v=1';
+import { fetchProtectedGLBBuffer, fetchProtectedJson, resolveVaultUrl, isVaultEnabled } from './asset-vault.js?v=2';
 
 const gltfLoader = new GLTFLoader();
 const texLoader = new THREE.TextureLoader();
@@ -129,20 +129,50 @@ async function getManifest(basePath) {
   return manifestCache.get(basePath);
 }
 
-async function getRawDump(url) {
-  if (!dumpCache.has(url)) {
-    dumpCache.set(url, fetch(url).then(r => r.json()));
+async function getRawDump(vaultPath, localUrl) {
+  const cacheKey = (isVaultEnabled() && vaultPath) ? vaultPath : localUrl;
+  if (!dumpCache.has(cacheKey)) {
+    const p = (isVaultEnabled() && vaultPath)
+      ? fetchProtectedJson({ vaultPath, localUrl })
+      : fetch(localUrl).then(r => {
+          if (!r.ok) throw new Error(`dump ${r.status}`);
+          return r.json();
+        });
+    dumpCache.set(cacheKey, p);
   }
-  return dumpCache.get(url);
+  return dumpCache.get(cacheKey);
 }
 
-async function loadCachedGLB(vaultPath, localUrl) {
+async function getRawGLBBuffer(vaultPath, localUrl) {
   const cacheKey = isVaultEnabled() ? vaultPath : localUrl;
   if (!glbBufferCache.has(cacheKey)) {
     glbBufferCache.set(cacheKey, fetchProtectedGLBBuffer({ vaultPath, localUrl }));
   }
-  const buf = await glbBufferCache.get(cacheKey);
+  return glbBufferCache.get(cacheKey);
+}
+
+async function loadCachedGLB(vaultPath, localUrl) {
+  const buf = await getRawGLBBuffer(vaultPath, localUrl);
   return gltfLoader.parseAsync(buf.slice(0), '');
+}
+
+/**
+ * Background preloader: warms up dump.json + encrypted model.rkbin into memory & CacheStorage
+ * while the user is still looking at / tearing open the foil pack!
+ */
+export function preloadSpiritAssets(spiritList) {
+  if (!Array.isArray(spiritList)) return;
+  for (const s of spiritList) {
+    if (!s || !s.dir || !s.asset) continue;
+    const encDir = encodeURIComponent(s.dir);
+    const encAsset = encodeURIComponent(s.asset);
+    const dumpVaultPath = `pets/${encDir}/dump.json`;
+    const dumpLocalUrl = `/pet-files/${encDir}/dump.json`;
+    const glbVaultPath = `pets/${encDir}/forms/${encAsset}/model.rkbin`;
+    const glbLocalUrl = `/pet-files/${encDir}/forms/${encAsset}/model.glb`;
+    getRawDump(dumpVaultPath, dumpLocalUrl).catch(() => {});
+    getRawGLBBuffer(glbVaultPath, glbLocalUrl).catch(() => {});
+  }
 }
 
 /**
@@ -152,14 +182,15 @@ async function loadCachedGLB(vaultPath, localUrl) {
  * so colors are NOT double-gamma-encoded / washed out!
  */
 export async function loadUEPetInstance(packOrSpirit, basePath = './assets/spirits_3d/', { withOutlines = true, linearOutput = false } = {}) {
-  let dumpUrl, glbUrl, glbVaultPath, texDir, texVaultDir, assetName;
+  let dumpUrl, dumpVaultPath, glbUrl, glbVaultPath, texDir, texVaultDir, assetName;
 
   if (packOrSpirit && typeof packOrSpirit === 'object' && packOrSpirit.dir && packOrSpirit.asset) {
     // Direct 706-model library route (/pet-files/<dir>/... locally, or Cloudflare Worker Vault in prod)
     const encDir = encodeURIComponent(packOrSpirit.dir);
     const encAsset = encodeURIComponent(packOrSpirit.asset);
     assetName = packOrSpirit.asset;
-    dumpUrl = await resolveVaultUrl(`pets/${encDir}/dump.json`, `/pet-files/${encDir}/dump.json`);
+    dumpVaultPath = `pets/${encDir}/dump.json`;
+    dumpUrl = `/pet-files/${encDir}/dump.json`;
     glbVaultPath = `pets/${encDir}/forms/${encAsset}/model.rkbin`;
     glbUrl = `/pet-files/${encDir}/forms/${encAsset}/model.glb`;
     texVaultDir = `pets/${encDir}/forms/${encAsset}/tex`;
@@ -170,6 +201,7 @@ export async function loadUEPetInstance(packOrSpirit, basePath = './assets/spiri
     const packEntry = manifest.packs[packId] || manifest.packs.shuilanlan;
     const assetMeta = manifest.assets[packEntry.asset];
     assetName = assetMeta.asset;
+    dumpVaultPath = null;
     dumpUrl = `${basePath}${assetMeta.dump}`;
     glbVaultPath = `spirits_3d/${assetMeta.glb.replace(/\.glb$/i, '.rkbin')}`;
     glbUrl = `${basePath}${assetMeta.glb}`;
@@ -178,7 +210,7 @@ export async function loadUEPetInstance(packOrSpirit, basePath = './assets/spiri
   }
 
   const [rawDump, gltf] = await Promise.all([
-    getRawDump(dumpUrl),
+    getRawDump(dumpVaultPath, dumpUrl),
     loadCachedGLB(glbVaultPath, glbUrl),
   ]);
 

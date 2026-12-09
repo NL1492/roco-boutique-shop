@@ -8,5 +8,5 @@
  *   Zero keys or secrets ever go in this file!
  */
 export const DEPLOY_CONFIG = {
-  workerBaseUrl: 'https://roco-boutique-vault.nl1492.workers.dev',
+  workerBaseUrl: 'https://vault.rocodrawer.dpdns.org',
 };
