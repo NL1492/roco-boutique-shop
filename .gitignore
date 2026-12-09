@@ -1,0 +1,19 @@
+# Never commit raw 3D models or private asset libraries to the public GitHub Pages repo!
+*.glb
+*.gltf
+*.blend
+*.fbx
+*.rkbin
+assets/roco_plaza_scene.glb
+assets/models/
+assets/spirits_3d/
+
+# Secrets & local runtime files
+.vault-key.secret
+*.secret
+.env
+.env.*
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

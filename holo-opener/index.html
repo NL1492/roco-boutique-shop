@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洛克王国 · 全息卡包撕卡体验</title>
+<link rel="stylesheet" href="./styles.css?v=3">
+<link rel="stylesheet" href="../pcf-viewer.css?v=1">
+<link rel="stylesheet" href="../card-foils.css?v=1">
+</head>
+<body>
+<div class="top-bar">
+  <div class="pack-badge">
+    <span class="dot" id="badge-dot"></span>
+    <div>
+      <div class="badge-kicker">ROCO HOLO PACK · 撕开卡包</div>
+      <div class="badge-name" id="badge-name">水蓝蓝全息卡包</div>
+    </div>
+  </div>
+  <div class="top-controls">
+    <button class="icon-btn mute" id="mute" type="button" aria-label="静音切换" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true">
+        <path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <g class="on"><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M18.2 6.8a7.5 7.5 0 0 1 0 10.4"/></g>
+          <g class="off"><path d="m15.5 9.5 5 5m0-5-5 5"/></g>
+        </g>
+      </svg>
+    </button>
+    <button class="icon-btn close-btn" id="btn-close" type="button" aria-label="返回 3D 广场">✕</button>
+  </div>
+</div>
+
+<div class="tear-tip" id="tear-tip">按住顶部向右或向左拖动撕开箔封 · 也可直接点击卡包撕开</div>
+
+<main class="stage">
+  <i class="ground" id="ground"></i>
+  <div class="scene" id="scene">
+    <div class="flow" id="flow" aria-hidden="true"><svg class="rays" id="rays" viewBox="0 0 100 76"></svg></div>
+    <div class="pack" id="pack">
+      <div class="skin front" aria-hidden="true">
+        <span class="tag">TEAR HERE ⟶</span><span class="lips"><i class="lip"></i></span>
+        <b class="mark">roco</b><span class="series" id="pack-series">COBALT</span>
+        <div class="orb" id="pack-orb"></div>
+        <div class="spirit-pill" id="pack-spirit-pill">水蓝蓝</div>
+        <span class="foot l">Card pack</span><span class="foot r">5 cards</span>
+      </div>
+      <div class="skin back" aria-hidden="true">
+        <i class="fin"></i><b class="mark sm">roco</b>
+        <p class="blurb">5 张洛克王国全息闪卡<br>每包必出限定主题精灵</p>
+        <i class="code"></i>
+      </div>
+      <div class="flap" id="flap" aria-hidden="true"></div>
+      <button class="hit" id="hit" type="button" aria-label="拖动顶部撕开卡包，或点击撕开"></button>
+    </div>
+  </div>
+  <canvas class="fx" id="fx" aria-hidden="true"></canvas>
+</main>
+
+<!-- Pokemon-Capsule-Factory Style Dual-Mode 3D Parallax Card <-> Full 3D UE Spirit Model -->
+<section id="pcf-inspect-modal" class="pcf-overlay" hidden aria-modal="true" role="dialog" aria-label="3D 全息卡牌与实体模型">
+  <button class="pcf-back-btn" type="button">← 返回卡堆</button>
+  <div class="pcf-top-info">
+    <div class="pcf-top-row">
+      <span class="pcf-top-dex">#008</span>
+      <span class="pcf-top-name">水蓝蓝</span>
+    </div>
+    <div class="pcf-top-sub">COBALT · 水系</div>
+  </div>
+
+  <button class="pcf-mode-btn" type="button">
+    <span class="pcf-mode-title">释放 3D 本体</span>
+    <span class="pcf-mode-sub">将卡牌变为 360° 实体模型</span>
+  </button>
+
+  <div class="pcf-card-wrap">
+    <article class="pcf-card">
+      <div class="pcf-card-inner">
+        <div class="pcf-card-head">
+          <div class="pcf-head-left">
+            <span class="pcf-basic-pill">ROCO</span>
+            <span class="pcf-card-name">水蓝蓝</span>
+            <span class="pcf-ex-tag">ex</span>
+          </div>
+          <div class="pcf-head-right">
+            <small>HP</small>
+            <span class="pcf-card-hp">210</span>
+          </div>
+        </div>
+        <div class="pcf-viewport">
+          <canvas class="pcf-viewport-canvas"></canvas>
+          <span class="pcf-art-label">COBALT SPACE / 008</span>
+          <span class="pcf-rarity-star">UR</span>
+        </div>
+        <div class="pcf-attack">
+          <div class="pcf-attack-row">
+            <span class="pcf-skill-name">深海潮汐</span>
+            <span class="pcf-skill-dmg">60</span>
+          </div>
+          <p class="pcf-skill-desc"></p>
+        </div>
+        <div class="pcf-stats-row">
+          <div class="pcf-stat-pill"><span>属性</span><strong class="pcf-weakness">水系</strong></div>
+          <div class="pcf-stat-pill"><span>引擎</span><strong>UE 3D</strong></div>
+        </div>
+        <div class="pcf-ex-rule"><b>3D RULE</b><span>可随时点击右侧释放 360° 活体模型或封装回闪卡</span></div>
+        <div class="pcf-foot-meta">008 / ROCO COLLECTION · HOLOGRAPHIC 3D</div>
+        <div class="foil-shine"></div>
+        <div class="pcf-card-glare"></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="pcf-model-stage" hidden>
+    <div class="pcf-model-canvas-wrap">
+      <canvas class="pcf-model-canvas"></canvas>
+    </div>
+    <div class="pcf-controls-bar">
+      <div class="pcf-anims"></div>
+      <select class="pcf-expr-select" aria-label="切换表情"></select>
+    </div>
+  </div>
+
+  <div class="pcf-loading" hidden>正在加载原版 UE 3D 精灵模型…</div>
+  <div class="pcf-hint">左键拖拽旋转卡牌 · 滚轮缩放 · 视差产生深邃立体空间与虹光</div>
+</section>
+
+<div class="result-bar" id="result-bar" hidden>
+  <button class="action-btn primary" id="btn-buy-more" type="button">再选购一包</button>
+  <button class="action-btn secondary" id="btn-back" type="button">返回 3D 广场</button>
+</div>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script type="module" src="./app.js?v=6"></script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+/* =========================================================
+   Pokemon-Capsule-Factory Style Dual-Mode 3D Parallax Card
+   <-> Full 360° UE 3D Spirit Model Viewer (Shared Styles)
+   ========================================================= */
+.pcf-overlay {
+  --type-primary: #2b4df0;
+  --type-accent: #6be2ff;
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--type-primary) 42%, #131c38), rgba(9, 13, 28, 0.96)),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f4f7ff;
+  animation: pcfFade 0.24s ease;
+}
+.pcf-overlay[hidden] { display: none; }
+@keyframes pcfFade { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+
+.pcf-back-btn {
+  position: fixed;
+  top: 22px;
+  left: 24px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 205, 116, 0.72);
+  background: rgba(16, 22, 42, 0.86);
+  color: #fff3d1;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  z-index: 70;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.pcf-back-btn:hover {
+  background: #f0c96f;
+  color: #241b12;
+  transform: translateY(-1px);
+}
+
+.pcf-top-info {
+  position: fixed;
+  top: 76px;
+  left: 28px;
+  pointer-events: none;
+  z-index: 66;
+}
+.pcf-top-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.pcf-top-dex {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.62);
+}
+.pcf-top-name {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #fff8e6;
+}
+.pcf-top-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(196, 220, 255, 0.65);
+}
+
+/* Right-Side Floating Mode Switcher Card (Exact pokemon-capsule-factory placement!) */
+.pcf-mode-btn {
+  position: fixed;
+  right: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 68;
+  min-width: 178px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(244, 205, 116, 0.55);
+  background: rgba(16, 24, 48, 0.84);
+  color: #fff6dc;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.pcf-mode-btn:hover {
+  transform: translateY(-50%) translateX(-3px);
+  border-color: #f6d57a;
+  background: rgba(26, 38, 72, 0.94);
+}
+.pcf-mode-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffe8a3;
+  margin-bottom: 4px;
+}
+.pcf-mode-sub {
+  display: block;
+  font-size: 12px;
+  color: rgba(206, 226, 255, 0.78);
+}
+
+/* Mode A: Centered 3D Parallax Holo Trading Card */
+.pcf-card-wrap {
+  perspective: 1100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pcf-card-wrap[hidden] { display: none; }
+
+.pcf-card {
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+  --card-zoom: 1;
+  --glare-x: 50%;
+  --glare-y: 38%;
+  position: relative;
+  width: min(364px, 84vw);
+  border-radius: 20px;
+  padding: 10px;
+  background: linear-gradient(
+    135deg,
+    #88d8ff 0%,
+    #f6dc84 26%,
+    #d59bff 52%,
+    #7ae6ff 78%,
+    #f4cf72 100%
+  );
+  box-shadow:
+    0 28px 64px rgba(4, 8, 22, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.35);
+  transform: scale(var(--card-zoom)) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+  transform-style: preserve-3d;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.pcf-card:active { cursor: grabbing; }
+
+.pcf-card-inner {
+  position: relative;
+  border-radius: 14px;
+  background: linear-gradient(170deg, #161d36 0%, #0d1224 100%);
+  padding: 12px 13px 11px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pcf-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.pcf-head-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pcf-basic-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #f2cf6c;
+  color: #1f170c;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+.pcf-card-name {
+  font-size: 20px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+}
+.pcf-ex-tag {
+  font-size: 16px;
+  font-weight: 900;
+  font-style: italic;
+  color: #f7d56e;
+}
+.pcf-head-right {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  font-weight: 900;
+  color: #ffffff;
+}
+.pcf-head-right small {
+  font-size: 11px;
+  color: #b7c8eb;
+}
+.pcf-card-hp {
+  font-size: 21px;
+}
+
+/* Embedded 3D Shadowbox Viewport inside the Card */
+.pcf-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.06 / 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #060916;
+  border: 1.5px solid rgba(255, 234, 168, 0.34);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+}
+.pcf-viewport-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pcf-art-label {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(8, 12, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: rgba(216, 232, 255, 0.85);
+  pointer-events: none;
+}
+.pcf-rarity-star {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  font-size: 18px;
+  color: #ffe285;
+  text-shadow: 0 0 10px rgba(255, 214, 102, 0.85);
+  pointer-events: none;
+}
+
+/* Card Attack & Stats Chrome */
+.pcf-attack {
+  margin-top: 12px;
+  padding: 0 2px;
+}
+.pcf-attack-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.pcf-skill-name {
+  font-size: 16px;
+  font-weight: 900;
+  color: #ffffff;
+}
+.pcf-skill-dmg {
+  font-size: 18px;
+  font-weight: 900;
+  color: #f6d57a;
+}
+.pcf-skill-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.48;
+  color: rgba(206, 220, 248, 0.82);
+}
+
+.pcf-stats-row {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.pcf-stat-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #a8badc;
+}
+.pcf-stat-pill strong { color: #fff0c4; }
+
+.pcf-ex-rule {
+  margin-top: 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, rgba(244, 205, 116, 0.24), rgba(244, 205, 116, 0.08));
+  border: 1px solid rgba(244, 205, 116, 0.35);
+  font-size: 10.5px;
+  color: #ffe8a8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pcf-ex-rule b {
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #141b30;
+  color: #f6d57a;
+  font-style: italic;
+}
+
+.pcf-foot-meta {
+  margin-top: 8px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  color: rgba(180, 198, 232, 0.52);
+  text-align: center;
+}
+
+/* Interactive Holographic Glare Overlay */
+.pcf-card-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.34), rgba(140, 224, 255, 0.12) 28%, transparent 62%);
+  mix-blend-mode: screen;
+}
+
+/* Mode B: Full 360° Interactive UE 3D Spirit Model Stage */
+.pcf-model-stage {
+  position: relative;
+  width: min(760px, 90vw);
+  height: min(560px, 74vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+.pcf-model-stage[hidden] { display: none; }
+.pcf-model-canvas-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+}
+.pcf-model-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+.pcf-model-canvas:active { cursor: grabbing; }
+
+.pcf-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pcf-anims {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.pcf-anim-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(182, 214, 255, 0.35);
+  background: rgba(18, 28, 54, 0.82);
+  color: #e4f1ff;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.pcf-anim-btn:hover { transform: translateY(-1px); border-color: #f4cd74; }
+.pcf-anim-btn.active {
+  background: linear-gradient(180deg, #f6d884, #e5b24d);
+  color: #2d2216;
+  border-color: #fff0be;
+}
+.pcf-expr-select {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(244, 205, 116, 0.55);
+  background: rgba(18, 28, 54, 0.9);
+  color: #ffe8a3;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pcf-loading {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(12, 18, 38, 0.88);
+  border: 1px solid rgba(255, 224, 148, 0.5);
+  color: #ffe8a6;
+  font-size: 14px;
+  font-weight: 700;
+  z-index: 72;
+  pointer-events: none;
+}
+.pcf-loading[hidden] { display: none; }
+
+.pcf-hint {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(214, 232, 255, 0.72);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .pcf-top-info { display: none; }
+  .pcf-mode-btn {
+    top: 22px;
+    right: 20px;
+    transform: none;
+    min-width: auto;
+    padding: 8px 14px;
+  }
+  .pcf-mode-btn:hover { transform: translateY(-1px); }
+  .pcf-mode-sub { display: none; }
+}

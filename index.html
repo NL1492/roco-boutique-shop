@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>洛克王国：世界 · 精品卡包概念店</title>
+  <link rel="stylesheet" href="./styles.css?v=35" />
+  <link rel="stylesheet" href="./pcf-viewer.css?v=1" />
+  <link rel="stylesheet" href="./card-foils.css?v=1" />
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div class="stage-scanlines" aria-hidden="true"></div>
+
+  <!-- Preloader screen (Retro CRT Scanline + Blue Ordinary Gulu Ball + LOADING + Progress Bar) -->
+  <div id="loading" role="status" aria-live="polite">
+    <div class="loader-crt-sheen" aria-hidden="true"></div>
+    <div class="loader-stage">
+      <div class="gulu-loader-wrap" aria-hidden="true">
+        <svg class="gulu-loader-ball" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="guluBlueBody" cx="42%" cy="34%" r="64%">
+              <stop offset="0%" stop-color="#6cc6ff" />
+              <stop offset="38%" stop-color="#2972e8" />
+              <stop offset="78%" stop-color="#1742a8" />
+              <stop offset="100%" stop-color="#0f286e" />
+            </radialGradient>
+            <linearGradient id="guluBottomGlow" x1="50%" y1="35%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#58c4ff" stop-opacity="0" />
+              <stop offset="65%" stop-color="#58c4ff" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#9be6ff" stop-opacity="0.82" />
+            </linearGradient>
+            <clipPath id="guluSphereClip">
+              <circle cx="70" cy="70" r="54" />
+            </clipPath>
+          </defs>
+
+          <g clip-path="url(#guluSphereClip)">
+            <!-- Base sapphire-cerulean crystal sphere -->
+            <circle cx="70" cy="70" r="54" fill="url(#guluBlueBody)" />
+            <!-- Cel-shaded deep cobalt crescent shadow on upper-right / rim -->
+            <path d="M92 18 C120 32 130 68 114 98 C100 120 70 128 44 118 C76 120 104 96 106 64 C107 44 101 28 92 18 Z" fill="#0c205c" opacity="0.55" />
+            <!-- Translucent cyan inner bounce glow at bottom -->
+            <circle cx="70" cy="74" r="52" fill="url(#guluBottomGlow)" />
+            <!-- Soft inner halo behind the 3D star core -->
+            <circle cx="69" cy="71" r="29" fill="#7ad6ff" opacity="0.28" />
+
+            <!-- Iconic 3D Faceted 5-Pointed Star Core of Blue Ordinary Gulu Ball (FairyBall_001) -->
+            <g transform="translate(69, 71) rotate(-11)">
+              <!-- Star drop shadow inside crystal -->
+              <polygon points="0,-31 9,-10 31,-8 14,7 19,29 0,17 -19,29 -14,7 -31,-8 -9,-10" fill="#0d2b7a" opacity="0.42" transform="translate(2, 3)" />
+              <!-- 5 Bright Ice-White Lit Facets -->
+              <polygon points="0,0 0,-31 9,-10" fill="#ffffff" />
+              <polygon points="0,0 31,-8 14,7" fill="#e6f4ff" />
+              <polygon points="0,0 19,29 0,17" fill="#cde6ff" />
+              <polygon points="0,0 -19,29 -14,7" fill="#e2f2ff" />
+              <polygon points="0,0 -31,-8 -9,-10" fill="#ffffff" />
+              <!-- 5 Cool Periwinkle-Cerulean Shaded Facets -->
+              <polygon points="0,0 9,-10 31,-8" fill="#99c8ff" />
+              <polygon points="0,0 14,7 19,29" fill="#76aef8" />
+              <polygon points="0,0 0,17 -19,29" fill="#6b9fe8" />
+              <polygon points="0,0 -14,7 -31,-8" fill="#8ec0ff" />
+              <polygon points="0,0 -9,-10 0,-31" fill="#b8dcff" />
+              <!-- Crisp cel outline around inner star -->
+              <polygon points="0,-31 9,-10 31,-8 14,7 19,29 0,17 -19,29 -14,7 -31,-8 -9,-10" stroke="#123285" stroke-width="2.2" stroke-linejoin="round" fill="none" />
+            </g>
+
+            <!-- Inner crystal sparkle motes -->
+            <circle cx="44" cy="84" r="2.2" fill="#d8f4ff" opacity="0.85" />
+            <circle cx="95" cy="54" r="1.8" fill="#d8f4ff" opacity="0.75" />
+
+            <!-- Crisp 2D Anime Curved Glass Specular Highlights (top-left) -->
+            <path d="M33 48 C38 32 52 23 67 22 C61 28 47 36 39 51 C36 55 31 53 33 48 Z" fill="#ffffff" opacity="0.92" />
+            <ellipse cx="32" cy="60" rx="3.4" ry="5.2" transform="rotate(-18 32 60)" fill="#ffffff" opacity="0.85" />
+            <!-- Subtle bottom rim light crescent -->
+            <path d="M44 114 C60 121 82 121 97 112" stroke="#b5eeff" stroke-width="2.6" stroke-linecap="round" opacity="0.7" />
+          </g>
+
+          <!-- Bold Cel-Shaded Outer Ink Ring -->
+          <circle cx="70" cy="70" r="54" stroke="#080d1e" stroke-width="4.2" />
+        </svg>
+        <div class="gulu-loader-shadow"></div>
+      </div>
+
+      <div id="loading-text" class="loader-label">LOADING</div>
+
+      <div class="loader-bar-track" aria-hidden="true">
+        <div id="loading-bar-fill" class="loader-bar-fill"></div>
+      </div>
+    </div>
+    <div class="loader-crt-scanlines" aria-hidden="true"></div>
+  </div>
+
+  <!-- Top Left Floating Vinyl Music Controller (Image 1 Layout, Warm Boutique Skin) -->
+  <div id="vinyl-pill" class="vinyl-pill" role="region" aria-label="黑胶音乐控制器">
+    <button id="vinyl-pill-disc" class="vinyl-pill-disc" type="button" title="打开黑胶试听室" aria-label="打开黑胶试听室">
+      <img id="vinyl-pill-cover" src="" alt="当前专辑封面" draggable="false" />
+    </button>
+    <button id="vinyl-pill-info" class="vinyl-pill-info" type="button" title="打开黑胶试听室">
+      <span id="vinyl-pill-title" class="vinyl-pill-title">晴午橱窗与咕噜球</span>
+      <span id="vinyl-pill-artist" class="vinyl-pill-artist">洛克黑胶社</span>
+    </button>
+    <div class="vinyl-pill-controls">
+      <button id="vinyl-pill-prev" class="vp-btn" type="button" aria-label="上一首">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="3.5" y="4.5" width="2.2" height="11" rx="1"/><path d="M15.8 5.2v9.6a.8.8 0 0 1-1.26.65L7.6 10.65a.8.8 0 0 1 0-1.3l6.94-4.8a.8.8 0 0 1 1.26.65z"/></svg>
+      </button>
+      <button id="vinyl-pill-play" class="vp-btn vp-play-btn" type="button" aria-label="播放">
+        <svg class="ico-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.8 4.6l9.2 5.4-9.2 5.4V4.6z"/></svg>
+        <svg class="ico-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5.2" y="4.5" width="3.2" height="11" rx="1"/><rect x="11.6" y="4.5" width="3.2" height="11" rx="1"/></svg>
+      </button>
+      <button id="vinyl-pill-next" class="vp-btn" type="button" aria-label="下一首">
+        <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="14.3" y="4.5" width="2.2" height="11" rx="1"/><path d="M4.2 5.2v9.6a.8.8 0 0 0 1.26.65l6.94-4.8a.8.8 0 0 0 0-1.3L5.46 4.55A.8.8 0 0 0 4.2 5.2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Top Right Minimal Wallet & Collection Status -->
+  <header class="hud-top">
+    <div class="top-right">
+      <div class="status-card">
+        <div class="stat-item">
+          <span class="stat-label">ROCO COINS</span>
+          <div class="stat-val-row">
+            <strong id="coin-balance">2,400</strong>
+            <small>洛克贝</small>
+            <button id="btn-refill" class="mini-refill" type="button" title="免费领取 2000 洛克贝">+补给</button>
+          </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-label">COLLECTION</span>
+          <div class="stat-val-row">
+            <strong id="dex-count">0</strong>
+            <small id="dex-total">/ 706 图鉴</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Mood Selector -->
+  <aside class="hud-mood">
+    <div class="mood-label">CEL MOOD</div>
+    <button class="mood-btn active" data-mood="afternoon" type="button">治愈晴午</button>
+    <button class="mood-btn" data-mood="golden" type="button">放课夕阳</button>
+    <button class="mood-btn" data-mood="cozy_night" type="button">奇幻夜店</button>
+  </aside>
+
+  <!-- Bottom-Right Alternating Backpack Button -->
+  <button id="backpack-btn" class="backpack-btn" type="button" aria-label="打开洛克背包" title="打开背包">
+    <img id="backpack-btn-img" class="backpack-btn-img" src="./assets/backpack_1.webp?v=23" alt="洛克背包" draggable="false" />
+    <span id="backpack-badge" class="backpack-badge" hidden>0</span>
+  </button>
+
+  <!-- Storybook Journal Backpack UI Modal (Organic Hand-Drawn SVG Silhouette) -->
+  <section id="backpack-modal" class="bp-overlay" hidden aria-modal="true" role="dialog" aria-label="洛克背包面板">
+    <!-- Top-Left Page Exit Button -->
+    <button id="bp-close-btn" class="bp-close-btn" type="button" aria-label="退出背包">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M15 5L8 12L15 19" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>返回</span>
+    </button>
+
+    <div class="bp-shell">
+      <!-- Left Organic Curved Cream Tab Spine -->
+      <nav class="bp-rail" aria-label="背包分类">
+        <svg class="bp-rail-bg" viewBox="0 0 156 560" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bpRailGrad" x1="18" y1="20" x2="142" y2="540" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f9f5ec"/>
+              <stop offset="52%" stop-color="#f1ebde"/>
+              <stop offset="100%" stop-color="#e7dfd0"/>
+            </linearGradient>
+          </defs>
+          <!-- Gently bowed crescent cream spine matching reference -->
+          <path d="M84 10 C134 10 150 62 140 138 C128 232 128 328 140 422 C150 498 134 550 84 550 C34 550 12 496 14 414 C16 322 16 238 14 146 C12 64 34 10 84 10 Z" fill="url(#bpRailGrad)" stroke="rgba(165,152,132,0.28)" stroke-width="2"/>
+          <path d="M84 18 C44 18 24 68 26 148 C28 238 28 322 26 412 C24 492 44 542 84 542" stroke="rgba(255,255,255,0.68)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+
+        <button class="bp-tab-btn" data-bp-tab="spirits" type="button">
+          <span class="bp-tab-ico" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9.5 9.2L7.2 5.4M18.5 9.2L20.8 5.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="14" cy="15.2" r="7.2" stroke="currentColor" stroke-width="2.1"/>
+              <circle cx="11.4" cy="14.4" r="1.15" fill="currentColor"/>
+              <circle cx="16.6" cy="14.4" r="1.15" fill="currentColor"/>
+              <path d="M12.2 17.5C13 18.4 15 18.4 15.8 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M5.4 14.5L7 15.2M22.6 14.5L21 15.2M10.8 22L10 23.6M17.2 22L18 23.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="bp-tab-text">精灵</span>
+        </button>
+        <button class="bp-tab-btn active" data-bp-tab="packs" type="button">
+          <span class="bp-tab-ico" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="6" y="8.5" width="16" height="12.5" rx="2.6" fill="currentColor"/>
+              <path d="M8.5 8.5V7.2C8.5 6.4 9.1 5.8 9.9 5.8H18.1C18.9 5.8 19.5 6.4 19.5 7.2V8.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M6 12.2H22" stroke="#f7f2e7" stroke-width="1.6"/>
+              <path d="M11.6 15.1L12.3 16.4L13.7 16.6L12.7 17.5L12.9 18.9L11.6 18.2L10.3 18.9L10.5 17.5L9.5 16.6L10.9 16.4L11.6 15.1Z" fill="#f7f2e7"/>
+            </svg>
+          </span>
+          <span class="bp-tab-text">卡包</span>
+        </button>
+      </nav>
+
+      <!-- Organic Pillow-Curved Dark Espresso Leather Journal -->
+      <div class="bp-journal">
+        <!-- Coral Swallowtail Bookmark Ribbon (Tucked behind Lower-Left Leather Curve) -->
+        <svg class="bp-ribbon-svg" viewBox="0 0 54 176" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M30 4L48 6L34 166L20 153L6 164L20 14Z" fill="#e58756" stroke="#3c2d22" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M33 9L42 10L30 155L24 149" fill="#f4ac80" opacity="0.45"/>
+        </svg>
+
+        <!-- True Hand-Drawn Pillow-Curved Leather + Left Page + Right Gold-Arch Page SVG -->
+        <svg class="bp-journal-bg" viewBox="0 0 960 560" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="bpLeatherGrad" x1="80" y1="10" x2="880" y2="550" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#453a30"/>
+              <stop offset="50%" stop-color="#362e26"/>
+              <stop offset="100%" stop-color="#2c241d"/>
+            </linearGradient>
+            <linearGradient id="bpPageGrad" x1="0" y1="20" x2="0" y2="540" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#fbf8f1"/>
+              <stop offset="55%" stop-color="#f6f1e6"/>
+              <stop offset="100%" stop-color="#efe8da"/>
+            </linearGradient>
+            <linearGradient id="bpGoldArchGrad" x1="640" y1="24" x2="930" y2="128" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e4a84e"/>
+              <stop offset="55%" stop-color="#ebb45b"/>
+              <stop offset="100%" stop-color="#e0a24a"/>
+            </linearGradient>
+            <clipPath id="bpRightPageClip">
+              <path d="M786 24 C862 24 912 46 926 112 C942 204 942 356 926 448 C912 514 862 536 786 536 C710 536 660 514 646 448 C632 356 632 204 646 112 C660 46 710 24 786 24 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- 1. Plump Bowed Leather Outer Cover -->
+          <path d="M126 14 C330 2 630 2 834 14 C912 18 946 60 952 144 C960 236 960 324 952 416 C946 500 912 542 834 546 C630 558 330 558 126 546 C48 542 14 500 8 416 C0 324 0 236 8 144 C14 60 48 18 126 14 Z" fill="url(#bpLeatherGrad)" stroke="#241d17" stroke-width="3"/>
+          <!-- Soft inner leather bevel highlight -->
+          <path d="M128 20 C330 9 630 9 832 20 C906 24 938 64 944 146" stroke="rgba(255,244,224,0.14)" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- 2. Left Organic Bowed Cream Parchment Page -->
+          <path d="M120 24 C272 16 424 16 532 24 C592 28 616 66 620 144 C626 236 626 324 620 416 C616 494 592 532 532 536 C424 544 272 544 120 536 C56 532 24 492 20 414 C14 324 14 236 20 146 C24 68 56 28 120 24 Z" fill="url(#bpPageGrad)" stroke="rgba(164,148,124,0.22)" stroke-width="1.8"/>
+
+          <!-- 3. Right Organic Plump Detail Page + Honey-Gold Curved Arch + Recessed Semicircle -->
+          <g clip-path="url(#bpRightPageClip)">
+            <rect x="626" y="18" width="320" height="524" fill="url(#bpPageGrad)"/>
+            <!-- Bright butter-gold curved lower rim -->
+            <path d="M626 18 H946 V122 C868 138 704 138 626 122 Z" fill="#f6d57a"/>
+            <!-- Warm honey-ochre top arch -->
+            <path d="M626 18 H946 V110 C868 126 704 126 626 110 Z" fill="url(#bpGoldArchGrad)"/>
+            <!-- Soft recessed semicircle contour under the gold arch -->
+            <path d="M718 122 C724 196 848 196 854 122" stroke="rgba(196,184,164,0.52)" stroke-width="2.4" fill="rgba(255,252,244,0.38)"/>
+          </g>
+          <path d="M786 24 C862 24 912 46 926 112 C942 204 942 356 926 448 C912 514 862 536 786 536 C710 536 660 514 646 448 C632 356 632 204 646 112 C660 46 710 24 786 24 Z" stroke="rgba(164,148,124,0.24)" stroke-width="1.8"/>
+        </svg>
+
+        <!-- Left Cream Inventory Page Content (Transparent over Organic SVG Page) -->
+        <div class="bp-page-left">
+          <div class="bp-top-rule">
+            <span class="bp-rule-dot"></span>
+            <span class="bp-rule-line"></span>
+            <span id="bp-count-pill" class="bp-count-pill">0/100</span>
+            <span class="bp-rule-line bp-rule-short"></span>
+            <span class="bp-rule-dot"></span>
+          </div>
+          <div id="bp-grid" class="bp-grid"></div>
+        </div>
+
+        <!-- Right Cream Detail Page Content (Transparent over Organic SVG Page) -->
+        <div class="bp-page-right">
+          <div class="bp-detail-stage">
+            <div id="bp-detail-art" class="bp-detail-art"></div>
+          </div>
+
+          <div class="bp-mid-rule" aria-hidden="true">
+            <span class="bp-rule-dot"></span>
+            <span class="bp-rule-line"></span>
+            <span class="bp-rule-dot"></span>
+          </div>
+
+          <div class="bp-detail-body">
+            <h3 id="bp-detail-name" class="bp-detail-name">卡包收纳格</h3>
+            <div id="bp-detail-tags" class="bp-detail-tags"></div>
+            <p id="bp-detail-desc" class="bp-detail-desc"></p>
+          </div>
+
+          <div class="bp-detail-foot">
+            <button id="bp-use-btn" class="bp-use-btn" type="button" disabled>使用</button>
+            <button id="bp-roam-btn" class="bp-roam-btn" type="button" hidden>放出店内</button>
+          </div>
+        </div>
+
+        <!-- Hand-Drawn Feather Quill Pen (Bottom-Right) -->
+        <svg class="bp-quill-svg" viewBox="0 0 112 206" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g transform="rotate(8 56 103)">
+            <path d="M62 12C84 22 93 52 86 86C82 104 75 121 67 136L52 136C40 114 35 84 42 54C46 36 53 20 62 12Z" fill="#f4bf78" stroke="#3c2d22" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M61 15C74 22 81 36 82 52C70 46 57 42 46 43C50 30 55 20 61 15Z" fill="#a8d5cf" opacity="0.82"/>
+            <path d="M44 58C57 53 71 57 83 68C81 79 77 92 73 102C60 95 48 92 40 94C39 81 40 69 44 58Z" fill="#e99a62" opacity="0.65"/>
+            <path d="M42 104C53 100 63 102 72 109C69 118 66 126 62 134L52 134C46 124 43 114 42 104Z" fill="#a8d5cf" opacity="0.65"/>
+            <path d="M62 15C58 58 55 102 56 146" stroke="#fff6e6" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M62 15C58 58 55 102 56 146" stroke="#3c2d22" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M42 146C34 143 32 155 41 157C47 158 52 153 54 148M70 146C78 143 80 155 71 157C65 158 60 153 58 148" stroke="#3c2d22" stroke-width="4.4" stroke-linecap="round"/>
+            <path d="M42 146C34 143 32 155 41 157C47 158 52 153 54 148M70 146C78 143 80 155 71 157C65 158 60 153 58 148" stroke="#f8f2e4" stroke-width="2" stroke-linecap="round"/>
+            <path d="M46 164C39 166 41 174 48 172M66 164C73 166 71 174 64 172" stroke="#3c2d22" stroke-width="3.6" stroke-linecap="round"/>
+            <path d="M46 164C39 166 41 174 48 172M66 164C73 166 71 174 64 172" stroke="#f8f2e4" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M49 166H63L59 188L56 196L53 188L49 166Z" fill="#d98456" stroke="#3c2d22" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="56" cy="175" r="2.2" fill="#fff2da"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       Blue CRT Curved-Arc Pack Selector (arcmarumo.com layout!)
+       ========================================================= -->
+  <section id="shop-modal" class="arc-overlay" hidden aria-modal="true" role="dialog" aria-label="洛克王国蓝色全息选卡终端">
+    <div class="arc-bezel">
+      <div class="arc-screen" id="arc-screen">
+        <!-- Organic 6-second breathing cumulus cloud & mountain base backdrop (Image 2 + WebGL shader!) -->
+        <canvas id="arc-cloud-canvas" class="arc-cloud-canvas" aria-hidden="true"></canvas>
+
+        <!-- CRT atmosphere layers (lighter sky-blue glow + glass reflection + curved barrel scanlines + roll + vignette) -->
+        <div class="arc-crt-glass" aria-hidden="true"></div>
+        <canvas id="arc-crt-canvas" class="arc-crt-canvas" aria-hidden="true"></canvas>
+        <div class="arc-crt-roll" aria-hidden="true"></div>
+        <div class="arc-crt-vignette" aria-hidden="true"></div>
+
+        <!-- Top Telemetry Header (exact arcmarumo.com 4-zone + center logo layout) -->
+        <header class="arc-head">
+          <div class="arc-head-left">
+            <span class="arc-home-dot" aria-hidden="true"></span>
+            <button class="arc-nav-btn arc-home-btn" type="button" tabindex="-1">PACKS</button>
+          </div>
+
+          <div class="arc-head-midleft">
+            <span id="arc-timer" class="arc-mono-dim">00:00:00</span>
+          </div>
+
+          <button class="arc-head-logo" type="button" aria-label="ROCO 2026">
+            <div class="arc-logo-row">
+              <span class="arc-rainbow-stripes" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span class="arc-logo-word">Roco</span>
+            </div>
+            <div class="arc-logo-rule"></div>
+            <div class="arc-logo-meta">
+              <span>SERIES</span>
+              <span>2026</span>
+            </div>
+          </button>
+
+          <div class="arc-head-right">
+            <button id="arc-coins-btn" class="arc-nav-btn" type="button" title="点击免费领取 +2000 洛克贝">
+              COINS <strong id="arc-coins">2,400</strong>
+            </button>
+            <button id="arc-cart-btn" class="arc-nav-btn arc-cart-trigger" type="button">
+              CART [<span id="arc-cart-count">0</span>]
+            </button>
+            <button id="arc-exit-btn" class="arc-nav-btn" type="button">EXIT [✕]</button>
+          </div>
+        </header>
+
+        <!-- Center Curved-Arc 16-Pack Carousel Stage -->
+        <div class="arc-stage" id="arc-stage">
+          <div class="arc-track" id="arc-track"></div>
+        </div>
+
+        <!-- Bottom Centered Caption (exact arcmarumo.com 3-line centered stack with hoverable title!) -->
+        <div class="arc-caption" id="arc-caption">
+          <div id="arc-cap-kicker" class="arc-cap-kicker">01/16 · COBALT · 水系 · NO.008</div>
+          <button id="arc-cap-title" class="arc-cap-title" type="button" title="点击或双击卡包加入购物车">水蓝蓝全息卡包 — 200 洛克贝</button>
+          <div id="arc-cap-sub" class="arc-cap-sub">双击卡包加入购物车 • 滚轮 / 拖拽旋转</div>
+        </div>
+
+        <!-- Bottom Telemetry Footer (exact arcmarumo.com 4-column bar) -->
+        <footer class="arc-foot">
+          <div class="arc-foot-left">
+            <span id="arc-clock" class="arc-mono-dim">22:45 ROCO</span>
+          </div>
+          <div class="arc-foot-midleft">
+            <button id="arc-filter-btn" class="arc-foot-btn" type="button">
+              FILTER [<span id="arc-filter-label">ALL [16]</span>]
+            </button>
+          </div>
+          <div class="arc-foot-midright">
+            <span class="arc-mono-dim">SOURCE: VENDING_OS</span>
+          </div>
+          <div class="arc-foot-right">
+            <button id="arc-checkout-footer" class="arc-foot-btn arc-checkout-link" type="button">
+              CHECKOUT [<span id="arc-footer-cart-count">0</span>] →
+            </button>
+          </div>
+        </footer>
+
+        <!-- Floating Double-Click Toast -->
+        <div id="arc-toast" class="arc-toast" aria-live="polite"></div>
+
+        <!-- Cursor-Following Monospace Tooltip (arcmarumo.com spring clip-reveal) -->
+        <p id="arc-cursor-tip" class="arc-cursor-tip" aria-hidden="true">
+          <span id="arc-cursor-tip-text" class="arc-cursor-tip-i">[SCROLL / DRAG]</span>
+        </p>
+
+        <!-- Slide-in Blue CRT Shopping Cart Drawer -->
+        <div id="arc-cart-drawer" class="arc-cart-backdrop" hidden>
+          <aside class="arc-cart-panel" role="region" aria-label="购物车结算">
+            <div class="cart-head">
+              <div>
+                <div class="cart-kicker">ROCO VENDING CART</div>
+                <h3 class="cart-title">购卡清单 (<span id="arc-cart-drawer-count">0</span>)</h3>
+              </div>
+              <button id="arc-cart-close" class="cart-close" type="button" aria-label="关闭购物车">✕</button>
+            </div>
+
+            <div class="cart-wallet-bar">
+              <span>余额：<strong id="arc-cart-wallet">2,400</strong> 洛克贝</span>
+              <button id="arc-cart-refill" class="cart-refill-btn" type="button">+2000 补给</button>
+            </div>
+
+            <div id="arc-cart-list" class="cart-list"></div>
+
+            <div class="cart-footer">
+              <div class="cart-total-row">
+                <span>订单合计</span>
+                <strong id="arc-cart-total">0 洛克贝</strong>
+              </div>
+              <div id="arc-cart-warn" class="cart-warn" aria-live="polite"></div>
+              <button id="arc-cart-pay" class="cart-pay-btn" type="button">结账并依次撕开卡包</button>
+              <button id="arc-cart-store" class="cart-store-btn" type="button">结账存入背包（稍后拆包）</button>
+              <button id="arc-cart-clear" class="cart-clear-btn" type="button">清空购物车</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Dispensing Animation Veil -->
+        <div id="dispense-veil" class="dispense-veil" hidden>
+          <div class="dispense-card">
+            <div class="dispense-spinner"></div>
+            <img id="dispense-img" class="dispense-img" src="" alt="" />
+            <div class="dispense-title">货道推送中 · 正在出货…</div>
+            <div id="dispense-sub" class="dispense-sub">请准备撕开你的全息卡包！</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen holo-reverse-main Pack Tearing Overlay (Preserved!) -->
+  <div id="opener-overlay" class="opener-overlay" hidden>
+    <iframe id="opener-frame" class="opener-frame" title="全息卡包撕卡交互" allow="autoplay"></iframe>
+  </div>
+
+  <!-- Dual-Mode 3D Parallax Card <-> Full 360° UE 3D Spirit Model (from Backpack 精灵 Tab) -->
+  <section id="spirit-viewer-modal" class="pcf-overlay" hidden aria-modal="true" role="dialog" aria-label="3D 全息卡牌与实体模型">
+    <button class="pcf-back-btn" type="button">← 返回背包</button>
+    <div class="pcf-top-info">
+      <div class="pcf-top-row">
+        <span class="pcf-top-dex">#008</span>
+        <span class="pcf-top-name">水蓝蓝</span>
+      </div>
+      <div class="pcf-top-sub">COBALT · 水系</div>
+    </div>
+
+    <button class="pcf-mode-btn" type="button">
+      <span class="pcf-mode-title">释放 3D 本体</span>
+      <span class="pcf-mode-sub">将卡牌变为 360° 实体模型</span>
+    </button>
+
+    <div class="pcf-card-wrap">
+      <article class="pcf-card">
+        <div class="pcf-card-inner">
+          <div class="pcf-card-head">
+            <div class="pcf-head-left">
+              <span class="pcf-basic-pill">ROCO</span>
+              <span class="pcf-card-name">水蓝蓝</span>
+              <span class="pcf-ex-tag">ex</span>
+            </div>
+            <div class="pcf-head-right">
+              <small>HP</small>
+              <span class="pcf-card-hp">210</span>
+            </div>
+          </div>
+          <div class="pcf-viewport">
+            <canvas class="pcf-viewport-canvas"></canvas>
+            <span class="pcf-art-label">COBALT SPACE / 008</span>
+            <span class="pcf-rarity-star">UR</span>
+          </div>
+          <div class="pcf-attack">
+            <div class="pcf-attack-row">
+              <span class="pcf-skill-name">深海潮汐</span>
+              <span class="pcf-skill-dmg">60</span>
+            </div>
+            <p class="pcf-skill-desc"></p>
+          </div>
+          <div class="pcf-stats-row">
+            <div class="pcf-stat-pill"><span>属性</span><strong class="pcf-weakness">水系</strong></div>
+            <div class="pcf-stat-pill"><span>引擎</span><strong>UE 3D</strong></div>
+          </div>
+          <div class="pcf-ex-rule"><b>3D RULE</b><span>可随时点击右侧释放 360° 活体模型或封装回闪卡</span></div>
+          <div class="pcf-foot-meta">008 / ROCO COLLECTION · HOLOGRAPHIC 3D</div>
+          <div class="foil-shine"></div>
+          <div class="pcf-card-glare"></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="pcf-model-stage" hidden>
+      <div class="pcf-model-canvas-wrap">
+        <canvas class="pcf-model-canvas"></canvas>
+      </div>
+      <div class="pcf-controls-bar">
+        <div class="pcf-anims"></div>
+        <select class="pcf-expr-select" aria-label="切换表情"></select>
+      </div>
+    </div>
+
+    <div class="pcf-loading" hidden>正在加载原版 UE 3D 精灵模型…</div>
+    <div class="pcf-hint">左键拖拽旋转卡牌 · 滚轮缩放 · 视差产生深邃立体空间与虹光</div>
+  </section>
+
+  <!-- Warm Storybook Vinyl Listening Room Modal (Image 2 Layout, Cream Parchment + Espresso Leather) -->
+  <section id="listening-room-modal" class="lr-overlay" hidden aria-modal="true" role="dialog" aria-label="黑胶试听室">
+    <div class="lr-frame">
+      <!-- Top Archival Header -->
+      <header class="lr-head">
+        <div class="lr-head-left">
+          <span class="lr-kicker">ARCHIVE 03</span>
+          <h2 class="lr-heading">Listening room</h2>
+        </div>
+        <button id="lr-close-btn" class="lr-close-btn" type="button" aria-label="关闭黑胶试听室">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Main 3-Column Content: Left Vinyl Sleeves + Center Interactive Turntable + Right Tracklist -->
+      <div class="lr-body">
+        <aside class="lr-sidebar" aria-label="黑胶专辑列表">
+          <div class="lr-side-head">
+            <span class="lr-side-accent" aria-hidden="true"></span>
+            <span id="lr-album-count" class="lr-side-label">VINYL / 04 ALBUMS</span>
+          </div>
+          <div id="lr-album-list" class="lr-album-list"></div>
+        </aside>
+
+        <!-- Center Hero Stage: Tactile Analog Turntable + Pivoting Brass Tonearm + Live Waveform -->
+        <section class="lr-turntable-col" aria-label="模拟黑胶唱盘">
+          <div class="lr-plinth">
+            <div class="lr-plinth-top">
+              <span class="lr-pilot-wrap">
+                <i class="lr-pilot-led" aria-hidden="true"></i>
+                <span id="lr-status-text">STANDBY</span>
+              </span>
+              <span id="lr-rpm-badge" class="lr-rpm-badge">33⅓ RPM · HI-FI</span>
+            </div>
+
+            <div class="lr-platter-stage">
+              <button id="lr-vinyl-btn" class="lr-vinyl-disc" type="button" title="点击黑胶唱片播放或暂停" aria-label="点击黑胶唱片播放或暂停">
+                <span class="lr-vinyl-grooves" aria-hidden="true"></span>
+                <span class="lr-vinyl-sheen" aria-hidden="true"></span>
+                <span class="lr-vinyl-label">
+                  <img id="lr-turntable-cover" src="" alt="当前黑胶封面" draggable="false" />
+                </span>
+                <span class="lr-vinyl-spindle" aria-hidden="true"></span>
+              </button>
+
+              <!-- Pivoting Brass & Walnut Tonearm (swings onto groove when playing!) -->
+              <svg class="lr-tonearm-svg" viewBox="0 0 110 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Brass Gimbal Pivot Base -->
+                <circle cx="72" cy="36" r="22" fill="#e6d6bc" stroke="#8a6c48" stroke-width="2.5"/>
+                <circle cx="72" cy="36" r="13" fill="#c99b52" stroke="#6c5032" stroke-width="2"/>
+                <circle cx="72" cy="36" r="4.5" fill="#463526"/>
+                <!-- Counterweight -->
+                <rect x="65" y="4" width="14" height="14" rx="4" fill="#5e4936" stroke="#36281c" stroke-width="1.8"/>
+                <!-- Slender Brushed Brass Arm Tube -->
+                <path d="M72 36 L67 166 L44 208" stroke="#c89f5c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M72 36 L67 166 L44 208" stroke="#f5e1b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+                <!-- Walnut Headshell & Cartridge -->
+                <g transform="translate(44, 208) rotate(28)">
+                  <rect x="-8" y="-4" width="16" height="28" rx="4" fill="#483628" stroke="#2c2017" stroke-width="2"/>
+                  <rect x="-4" y="18" width="8" height="9" rx="2" fill="#de6c48"/>
+                  <line x1="7" y1="6" x2="15" y2="10" stroke="#c89f5c" stroke-width="2" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="lr-viz-wrap">
+              <canvas id="lr-viz-canvas" class="lr-viz-canvas" width="280" height="44" aria-hidden="true"></canvas>
+              <p id="lr-album-note" class="lr-album-note">阳光穿过拱形木窗，在咕噜球与茶杯边缘落下细碎金光。</p>
+            </div>
+          </div>
+        </section>
+
+        <main class="lr-main">
+          <div class="lr-album-header">
+            <div id="lr-album-year" class="lr-album-year">ALBUM / 2026</div>
+            <h3 id="lr-album-title" class="lr-album-title">魔法学院的治愈午后</h3>
+            <div id="lr-album-meta" class="lr-album-meta">洛克黑胶社 / 概念店原声 · 4 TRACKS</div>
+          </div>
+          <div class="lr-dotted-rule" aria-hidden="true">
+            <span class="bp-rule-dot"></span>
+            <span class="bp-rule-line"></span>
+            <span class="bp-rule-dot"></span>
+          </div>
+          <div id="lr-track-list" class="lr-track-list"></div>
+        </main>
+      </div>
+
+      <!-- Bottom Espresso Leather Transport Bar -->
+      <footer class="lr-bar">
+        <div class="lr-bar-now">
+          <span class="lr-bar-disc"><img id="lr-bar-cover" src="" alt="" /></span>
+          <div class="lr-bar-meta">
+            <div id="lr-bar-title" class="lr-bar-title">晴午橱窗与咕噜球</div>
+            <div id="lr-bar-artist" class="lr-bar-artist">洛克黑胶社</div>
+          </div>
+        </div>
+
+        <div class="lr-bar-center">
+          <div class="lr-transport">
+            <button id="lr-bar-prev" class="lr-tbtn" type="button" aria-label="上一首">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="3.5" y="4.5" width="2.2" height="11" rx="1"/><path d="M15.8 5.2v9.6a.8.8 0 0 1-1.26.65L7.6 10.65a.8.8 0 0 1 0-1.3l6.94-4.8a.8.8 0 0 1 1.26.65z"/></svg>
+            </button>
+            <button id="lr-bar-play" class="lr-tbtn lr-play-main" type="button" aria-label="播放">
+              <svg class="ico-play" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M6.8 4.4l9.4 5.6-9.4 5.6V4.4z"/></svg>
+              <svg class="ico-pause" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="5" y="4.2" width="3.4" height="11.6" rx="1.1"/><rect x="11.6" y="4.2" width="3.4" height="11.6" rx="1.1"/></svg>
+            </button>
+            <button id="lr-bar-next" class="lr-tbtn" type="button" aria-label="下一首">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><rect x="14.3" y="4.5" width="2.2" height="11" rx="1"/><path d="M4.2 5.2v9.6a.8.8 0 0 0 1.26.65l6.94-4.8a.8.8 0 0 0 0-1.3L5.46 4.55A.8.8 0 0 0 4.2 5.2z"/></svg>
+            </button>
+          </div>
+          <div class="lr-scrub-wrap">
+            <span id="lr-time-cur" class="lr-time">0:00</span>
+            <input id="lr-progress" class="lr-slider" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" />
+            <span id="lr-time-tot" class="lr-time">3:12</span>
+          </div>
+        </div>
+
+        <div class="lr-bar-vol">
+          <span class="lr-vol-label">VOL</span>
+          <input id="lr-volume" class="lr-slider lr-vol-slider" type="range" min="0" max="100" step="1" value="65" aria-label="音量" />
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- STAR GATE 3D Polaroid Photo Wall Upload Input, Floating Edit Bar & HD Lightbox -->
+  <input id="pw-file-input" type="file" accept="image/*" multiple hidden />
+
+  <div id="pw-toolbar" class="pw-toolbar" hidden role="toolbar" aria-label="照片墙排版工具栏">
+    <span id="pw-caption" class="pw-caption">拖拽照片自由排版</span>
+    <span class="pw-sep" aria-hidden="true"></span>
+    <button id="pw-open-album" class="pw-btn pw-btn-accent" type="button">打开画册</button>
+    <button id="pw-rot-l" class="pw-btn" type="button" title="逆时针旋转">左转</button>
+    <button id="pw-rot-r" class="pw-btn" type="button" title="顺时针旋转">右转</button>
+    <button id="pw-scale-down" class="pw-btn" type="button" title="缩小">缩小</button>
+    <button id="pw-scale-up" class="pw-btn" type="button" title="放大">放大</button>
+    <button id="pw-view-hd" class="pw-btn" type="button">原图</button>
+    <button id="pw-delete" class="pw-btn pw-btn-danger" type="button">取下</button>
+  </div>
+
+  <!-- Warm Storybook Photo Album Book Modal (ARCHIVE 02 · Photo Album) -->
+  <section id="photo-album-modal" class="pa-overlay" hidden aria-modal="true" role="dialog" aria-label="手账相册画册集">
+    <div class="pa-book">
+      <!-- Coral Bookmark Ribbon -->
+      <span class="pa-ribbon" aria-hidden="true"></span>
+      <!-- Center Stitched Book Spine -->
+      <span class="pa-spine" aria-hidden="true"></span>
+
+      <header class="pa-head">
+        <div class="pa-head-left">
+          <span class="pa-kicker">ARCHIVE 02</span>
+          <h2 class="pa-title">手账相册画册</h2>
+          <span id="pa-count" class="pa-count">已上墙 2 / 共 4 张</span>
+        </div>
+        <div class="pa-head-right">
+          <button id="pa-upload-btn" class="pw-btn pw-btn-accent" type="button">导入照片</button>
+          <button id="pa-go-wall-btn" class="pw-btn" type="button">前往墙面排版</button>
+          <button id="pa-close-btn" class="pa-close-btn" type="button" aria-label="关闭画册">✕</button>
+        </div>
+      </header>
+
+      <div class="pa-spread">
+        <!-- Left Parchment Page: Album Polaroid Collection Grid + Roco Scrapbook Stickers -->
+        <div class="pa-page-left">
+          <div class="pa-page-sub">
+            <svg class="pa-gulu-mini" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="15" fill="#2c7be8" stroke="#fffdf8" stroke-width="3"/>
+              <circle cx="18" cy="18" r="13.5" stroke="#243a7a" stroke-width="1.6"/>
+              <polygon points="18,8 20.6,14.2 27.2,14.8 22.1,19.1 23.7,25.6 18,22.1 12.3,25.6 13.9,19.1 8.8,14.8 15.4,14.2" fill="#fffdf8" stroke="#1d3578" stroke-width="1.1" stroke-linejoin="round"/>
+              <path d="M10.5 13C11.8 9.8 14.8 8 18 7.8" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+            </svg>
+            <span>ROCO SCRAPBOOK · 仅在右侧勾选上墙的照片会展示在 STAR GATE 墙面</span>
+          </div>
+          <div id="pa-grid" class="pa-grid"></div>
+
+          <!-- Die-Cut Roco Kingdom World Stickers on Left Page -->
+          <img class="pa-sticker pa-st-shui" src="./assets/spirits/shuilanlan_rocom.webp" alt="" aria-hidden="true" draggable="false" />
+          <img class="pa-sticker pa-st-miao" src="./assets/spirits/miaomiao_nrc_00.webp" alt="" aria-hidden="true" draggable="false" />
+        </div>
+
+        <!-- Right Parchment Page: Featured Polaroid Spread + Academy Stamp + Roco Stickers -->
+        <div class="pa-page-right">
+          <!-- Roco Magic Academy Terracotta Postmark Stamp SVG -->
+          <svg class="pa-stamp-svg" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+            <circle cx="70" cy="70" r="60" stroke="#c95b3c" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <circle cx="70" cy="70" r="46" stroke="#c95b3c" stroke-width="1.6"/>
+            <polygon points="70,38 76,56 95,57 80,68 85,86 70,75 55,86 60,68 45,57 64,56" stroke="#c95b3c" stroke-width="2" fill="rgba(201,91,60,0.08)" stroke-linejoin="round"/>
+            <text x="70" y="25" text-anchor="middle" fill="#c95b3c" font-size="9" font-weight="800" letter-spacing="2.2">ROCO KINGDOM</text>
+            <text x="70" y="122" text-anchor="middle" fill="#c95b3c" font-size="8.5" font-weight="800" letter-spacing="2">WORLD ARCHIVE</text>
+          </svg>
+
+          <!-- Die-Cut Roco Kingdom World Stickers on Right Page -->
+          <img class="pa-sticker pa-st-dimo" src="./assets/spirits/extra_sp_26.webp" alt="" aria-hidden="true" draggable="false" />
+          <img class="pa-sticker pa-st-emo" src="./assets/spirits/emoding_nrc.webp" alt="" aria-hidden="true" draggable="false" />
+
+          <div id="pa-preview-frame" class="pa-preview-polaroid" data-aspect="square">
+            <span class="pa-tape" aria-hidden="true"></span>
+            <i class="pa-corner pa-c-tl" aria-hidden="true"></i>
+            <i class="pa-corner pa-c-br" aria-hidden="true"></i>
+            <div class="pa-preview-img-wrap">
+              <img id="pa-preview-img" src="" alt="相册预览" />
+            </div>
+            <input id="pa-preview-caption" class="pa-preview-caption" type="text" maxlength="24" placeholder="写一句手账配文..." aria-label="编辑照片配文" />
+          </div>
+          <div id="pa-preview-meta" class="pa-preview-meta">1:1 方形 · 当前已贴在 STAR GATE 展示墙</div>
+          <div class="pa-preview-actions">
+            <button id="pa-pin-btn" class="pa-pin-btn" type="button">贴到 STAR GATE 墙上</button>
+            <button id="pa-del-btn" class="pw-btn pw-btn-danger" type="button">删除照片</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pw-lightbox" class="pw-lb-overlay" hidden aria-modal="true" role="dialog" aria-label="拍立得原图查看">
+    <div class="pw-lb-polaroid">
+      <button id="pw-lb-close" class="pw-lb-close" type="button" aria-label="关闭原图">✕</button>
+      <div class="pw-lb-photo-wrap">
+        <img id="pw-lb-img" class="pw-lb-img" src="" alt="拍立得照片" />
+      </div>
+      <div class="pw-lb-foot">
+        <input id="pw-lb-caption" class="pw-lb-caption" type="text" maxlength="24" placeholder="写一句手账配文..." aria-label="照片配文" />
+        <span class="pw-lb-sub">STAR GATE · POLAROID</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="pw-crop-modal" class="pw-lb-overlay" hidden aria-modal="true" role="dialog" aria-label="拍立得照片裁剪">
+    <div class="pw-crop-card">
+      <div class="pw-crop-head">
+        <span class="pw-crop-title">选择拍立得展示区域</span>
+        <div class="pw-aspect-group" role="group" aria-label="相框比例">
+          <button class="pw-aspect-btn active" data-aspect="square" type="button">1:1 方形</button>
+          <button class="pw-aspect-btn" data-aspect="portrait" type="button">3:4 竖版</button>
+          <button class="pw-aspect-btn" data-aspect="landscape" type="button">4:3 横版</button>
+        </div>
+      </div>
+      <div class="pw-crop-stage">
+        <canvas id="pw-crop-canvas" class="pw-crop-canvas" width="288" height="288"></canvas>
+      </div>
+      <div class="pw-crop-hint">在框内拖拽移动照片展示部位 · 滚轮或下方滑块缩放</div>
+      <div class="pw-crop-controls">
+        <label class="pw-zoom-row">
+          <span>缩放</span>
+          <input id="pw-crop-zoom" class="lr-slider" type="range" min="1" max="3" step="0.02" value="1" />
+        </label>
+        <input id="pw-crop-caption" class="pw-lb-caption" type="text" maxlength="24" placeholder="给这张拍立得写一句配文..." />
+      </div>
+      <div class="pw-crop-actions">
+        <button id="pw-crop-cancel" class="pw-btn" type="button">取消</button>
+        <button id="pw-crop-confirm" class="pw-btn pw-btn-accent" type="button">贴到展示墙</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subtle Warm Boutique Toast for Roaming Shop Pet Interactions -->
+  <div id="shop-pet-toast" class="shop-pet-toast" aria-live="polite"></div>
+
+  <script type="module" src="./main.js?v=41"></script>
+</body>
+</html>

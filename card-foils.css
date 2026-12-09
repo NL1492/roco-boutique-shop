@@ -1,0 +1,303 @@
+/* =========================================================
+   Authentic pokemon-cards-css-main Holographic Foil System
+   7 Probability-Rolled Finishes (No N/R/SR/UR Rank Labels):
+     50%   basic         — 柔和卡面反光
+     20%   cosmos-holo   — 三层星云视差闪
+     10%   radiant-holo  — 交叉钻石光栅
+     10%   v-full-art    — 压纹满画折光
+      5%   shiny-vmax    — 冷银金属浮雕
+    2.5%   secret-rare   — 黄金几何浮雕
+    2.5%   rainbow-holo  — 彩虹幻彩隐藏
+   ========================================================= */
+
+:root {
+  --foil-p1: hsl(2, 100%, 73%);
+  --foil-p2: hsl(53, 100%, 69%);
+  --foil-p3: hsl(93, 100%, 69%);
+  --foil-p4: hsl(176, 100%, 76%);
+  --foil-p5: hsl(228, 100%, 74%);
+  --foil-p6: hsl(283, 100%, 73%);
+}
+
+/* Shared overlay container inside any card (.face, .pcf-card-inner, .bp-mini-holo-card) */
+[data-foil] {
+  --px: 50%;
+  --py: 38%;
+  --bx: 50%;
+  --by: 50%;
+  --pfc: 0.35;
+}
+
+[data-foil] .foil-shine,
+[data-foil] .foil-shine::before,
+[data-foil] .foil-shine::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+}
+
+[data-foil] .foil-shine {
+  z-index: 6;
+  overflow: hidden;
+  opacity: 0.92;
+  transition: opacity 0.25s ease;
+}
+
+/* ---------------------------------------------------------
+   1. basic (50%): 柔和卡面反光 + 细微磨砂质感
+   --------------------------------------------------------- */
+[data-foil="basic"] .foil-shine {
+  background-image:
+    url("/assets/foils/grain.webp"),
+    radial-gradient(farthest-corner circle at var(--px) var(--py), rgba(255, 255, 255, 0.36) 0%, rgba(220, 232, 255, 0.12) 32%, rgba(0, 0, 0, 0.18) 95%);
+  background-size: 240px 240px, 100% 100%;
+  background-blend-mode: soft-light, normal;
+  mix-blend-mode: overlay;
+  opacity: 0.72;
+}
+[data-foil="basic"] .foil-shine::before,
+[data-foil="basic"] .foil-shine::after {
+  display: none;
+}
+
+/* ---------------------------------------------------------
+   2. cosmos-holo (20%): 三层星云视差闪 (cosmos-bottom/middle/top)
+   --------------------------------------------------------- */
+[data-foil="cosmos-holo"] .foil-shine {
+  background-image:
+    url("/assets/foils/cosmos-bottom.png"),
+    repeating-linear-gradient(
+      82deg,
+      hsl(53, 65%, 60%) 4%,
+      hsl(93, 56%, 50%) 8%,
+      hsl(176, 54%, 49%) 12%,
+      hsl(228, 59%, 55%) 16%,
+      hsl(283, 60%, 55%) 20%,
+      hsl(326, 59%, 51%) 24%,
+      hsl(53, 65%, 60%) 28%
+    ),
+    radial-gradient(farthest-corner circle at var(--px) var(--py), rgba(255, 255, 255, 0.55) 5%, rgba(0, 0, 0, 0.35) 75%);
+  background-size: cover, 380% 420%, cover;
+  background-position: center center, var(--bx) var(--by), center center;
+  background-blend-mode: color-burn, multiply, normal;
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.95) contrast(1.25) saturate(1.15);
+  opacity: 0.85;
+}
+[data-foil="cosmos-holo"] .foil-shine::before {
+  background-image:
+    url("/assets/foils/cosmos-middle-trans.png"),
+    repeating-linear-gradient(
+      82deg,
+      hsl(283, 60%, 58%) 4%,
+      hsl(176, 54%, 52%) 10%,
+      hsl(53, 65%, 64%) 16%,
+      hsl(283, 60%, 58%) 22%
+    );
+  background-size: cover, 360% 380%;
+  background-position: calc(var(--bx) * 0.65) calc(var(--by) * 0.65), calc(100% - var(--bx)) calc(100% - var(--by));
+  background-blend-mode: lighten;
+  mix-blend-mode: overlay;
+  opacity: 0.78;
+}
+[data-foil="cosmos-holo"] .foil-shine::after {
+  background-image: url("/assets/foils/cosmos-top-trans.png");
+  background-size: cover;
+  background-position: calc(var(--bx) * 1.25) calc(var(--by) * 1.25);
+  mix-blend-mode: color-dodge;
+  opacity: 0.65;
+}
+
+/* ---------------------------------------------------------
+   3. radiant-holo (10%): 45° / -45° 双向交叉钻石光栅
+   --------------------------------------------------------- */
+[data-foil="radiant-holo"] .foil-shine {
+  background-image:
+    radial-gradient(farthest-corner ellipse at calc(((var(--px)) * 0.5) + 25%) calc(((var(--py)) * 0.5) + 25%), rgba(255, 255, 255, 0.65) 10%, rgba(160, 224, 255, 0.18) 45%, rgba(0, 0, 0, 0.4) 90%),
+    repeating-linear-gradient(45deg, rgba(16, 20, 32, 0.65) 0px, rgba(16, 20, 32, 0.65) 1px, transparent 1px, transparent 6px),
+    repeating-linear-gradient(-45deg, rgba(16, 20, 32, 0.65) 0px, rgba(16, 20, 32, 0.65) 1px, transparent 1px, transparent 6px),
+    repeating-linear-gradient(128deg, var(--foil-p1) 6%, var(--foil-p2) 12%, var(--foil-p3) 18%, var(--foil-p4) 24%, var(--foil-p5) 30%, var(--foil-p6) 36%, var(--foil-p1) 42%);
+  background-size: cover, 18px 18px, 18px 18px, 320% 320%;
+  background-position: center, var(--bx) var(--by), calc(100% - var(--bx)) var(--by), var(--bx) var(--by);
+  background-blend-mode: overlay, normal, normal, normal;
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.95) contrast(1.4) saturate(1.25);
+  opacity: 0.78;
+}
+[data-foil="radiant-holo"] .foil-shine::after {
+  background-image: url("/assets/foils/trainerbg.png"), url("/assets/foils/glitter.png");
+  background-size: 36%, 22%;
+  background-position: var(--bx) var(--by), center;
+  mix-blend-mode: hard-light;
+  opacity: 0.34;
+}
+
+/* ---------------------------------------------------------
+   4. v-full-art (10%): 压纹满画折光 (illusion.png)
+   --------------------------------------------------------- */
+[data-foil="v-full-art"] .foil-shine {
+  background-image:
+    url("/assets/foils/illusion.png"),
+    repeating-linear-gradient(
+      0deg,
+      var(--foil-p1) 5%,
+      var(--foil-p2) 10%,
+      var(--foil-p3) 15%,
+      var(--foil-p4) 20%,
+      var(--foil-p5) 25%,
+      var(--foil-p6) 30%,
+      var(--foil-p1) 35%
+    ),
+    repeating-linear-gradient(
+      133deg,
+      #0e152e 0%,
+      hsl(180, 18%, 62%) 3.8%,
+      hsl(180, 32%, 68%) 4.5%,
+      hsl(180, 18%, 62%) 5.2%,
+      #0e152e 10%,
+      #0e152e 12%
+    );
+  background-size: 46%, 220% 420%, 300% 100%;
+  background-position: center, 0% var(--by), var(--bx) var(--by);
+  background-blend-mode: exclusion, hue, hard-light;
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.92) contrast(1.35) saturate(1.2);
+  opacity: 0.82;
+}
+[data-foil="v-full-art"] .foil-shine::after {
+  background-image:
+    radial-gradient(farthest-corner circle at var(--px) var(--py), rgba(255, 255, 255, 0.55) 0%, rgba(130, 210, 255, 0.2) 35%, transparent 72%);
+  mix-blend-mode: overlay;
+  opacity: 0.72;
+}
+
+/* ---------------------------------------------------------
+   5. shiny-vmax (5%): 冷银金属浮雕折光 (Silver Metallic Relief)
+   --------------------------------------------------------- */
+[data-foil="shiny-vmax"] {
+  --foil-border-grad: linear-gradient(135deg, #f4f8ff 0%, #b4c8e2 28%, #ffffff 50%, #98b2d4 75%, #eef6ff 100%);
+}
+[data-foil="shiny-vmax"] .foil-shine {
+  background-image:
+    url("/assets/foils/illusion.png"),
+    repeating-linear-gradient(
+      118deg,
+      #d8e4f2 0%,
+      #ffffff 8%,
+      #8ea6c8 16%,
+      #e6f2ff 24%,
+      #a8c4ff 32%,
+      #ffffff 40%,
+      #d8e4f2 48%
+    ),
+    repeating-linear-gradient(
+      -42deg,
+      var(--foil-p4) 0%,
+      var(--foil-p5) 14%,
+      var(--foil-p6) 28%,
+      var(--foil-p4) 42%
+    );
+  background-size: 42%, 280% 280%, 320% 320%;
+  background-position: center, var(--bx) var(--by), calc(100% - var(--bx)) var(--by);
+  background-blend-mode: exclusion, hard-light, color;
+  mix-blend-mode: color-dodge;
+  filter: brightness(1.04) contrast(1.42) saturate(0.88);
+  opacity: 0.88;
+}
+[data-foil="shiny-vmax"] .foil-shine::after {
+  background-image:
+    url("/assets/foils/glitter.png"),
+    radial-gradient(circle at var(--px) var(--py), rgba(240, 248, 255, 0.75), transparent 58%);
+  background-size: 24%, cover;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+}
+
+/* ---------------------------------------------------------
+   6. secret-rare (2.5%): 黄金几何浮雕 (Gold Secret Rare)
+   --------------------------------------------------------- */
+[data-foil="secret-rare"] {
+  --foil-border-grad: linear-gradient(135deg, #fff2a8 0%, #e5a938 25%, #fff8cc 50%, #d48c20 75%, #ffe98a 100%);
+}
+[data-foil="secret-rare"] .foil-shine {
+  background-image:
+    url("/assets/foils/glitter.png"),
+    url("/assets/foils/geometric.png"),
+    linear-gradient(115deg, #a87414 0%, #ffe680 22%, #d89b28 45%, #fff6b8 66%, #b67d18 88%, #ffea88 100%);
+  background-size: 24% 24%, 38% 38%, 320% 320%;
+  background-position: center, var(--bx) var(--by), var(--bx) var(--by);
+  background-blend-mode: soft-light, multiply, normal;
+  mix-blend-mode: color-dodge;
+  filter: brightness(1.05) contrast(1.38) saturate(1.35);
+  opacity: 0.88;
+}
+[data-foil="secret-rare"] .foil-shine::before {
+  background-image:
+    url("/assets/foils/glitter.png"),
+    radial-gradient(circle at var(--px) var(--py), rgba(255, 244, 182, 0.82) 0%, rgba(242, 184, 64, 0.32) 38%, transparent 74%);
+  background-size: 19% 19%, cover;
+  background-position: calc(100% - var(--bx)) calc(100% - var(--by)), center;
+  mix-blend-mode: overlay;
+  opacity: 0.78;
+}
+
+/* ---------------------------------------------------------
+   7. rainbow-holo (2.5%): 彩虹幻彩隐藏 (Rainbow Secret Rare)
+   --------------------------------------------------------- */
+[data-foil="rainbow-holo"] {
+  --foil-border-grad: linear-gradient(135deg, #ff9ce3 0%, #ffe484 22%, #8effcb 44%, #82ccff 68%, #d29eff 88%, #ff9ce3 100%);
+}
+[data-foil="rainbow-holo"] .foil-shine {
+  background-image:
+    url("/assets/foils/glitter.png"),
+    url("/assets/foils/illusion-mask.png"),
+    linear-gradient(
+      125deg,
+      #ff7eb3 0%,
+      #ffd97d 18%,
+      #84f5b8 36%,
+      #78d5ff 54%,
+      #b794ff 72%,
+      #ff94d4 90%,
+      #ff7eb3 100%
+    );
+  background-size: 23% 23%, 44% 44%, 360% 360%;
+  background-position: center, var(--bx) var(--by), var(--bx) var(--by);
+  background-blend-mode: soft-light, hard-light, normal;
+  mix-blend-mode: color-dodge;
+  filter: brightness(1.04) contrast(1.3) saturate(1.32);
+  opacity: 0.88;
+}
+[data-foil="rainbow-holo"] .foil-shine::before {
+  background-image:
+    repeating-linear-gradient(
+      -35deg,
+      rgba(255, 130, 190, 0.45) 0%,
+      rgba(255, 232, 128, 0.45) 16%,
+      rgba(128, 245, 200, 0.45) 32%,
+      rgba(128, 195, 255, 0.45) 48%,
+      rgba(195, 140, 255, 0.45) 64%,
+      rgba(255, 130, 190, 0.45) 80%
+    );
+  background-size: 320% 320%;
+  background-position: calc(100% - var(--bx)) calc(100% - var(--by));
+  mix-blend-mode: overlay;
+  opacity: 0.72;
+}
+
+/* Override Focused Card Frame Border when Shiny / Gold / Rainbow is rolled! */
+.pcf-card[data-foil="shiny-vmax"],
+.pcf-card[data-foil="secret-rare"],
+.pcf-card[data-foil="rainbow-holo"] {
+  background: var(--foil-border-grad);
+}
+.bp-slot-card[data-foil="shiny-vmax"],
+.bp-slot-card[data-foil="secret-rare"],
+.bp-slot-card[data-foil="rainbow-holo"],
+.bp-mini-holo-card[data-foil="shiny-vmax"],
+.bp-mini-holo-card[data-foil="secret-rare"],
+.bp-mini-holo-card[data-foil="rainbow-holo"] {
+  background: var(--foil-border-grad);
+}

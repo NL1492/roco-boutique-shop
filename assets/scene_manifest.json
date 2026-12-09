@@ -1,0 +1,541 @@
+{
+  "scene_theme": "boutique_toon_cel",
+  "baked_meshes": [
+    "Shop_FloorSlab_Base",
+    "Shop_TileFloor",
+    "Wall_Back_Left",
+    "Wall_Back_Right",
+    "Wall_Back_BelowAlcove",
+    "Wall_Back_AboveAlcove",
+    "Wall_Back_Spandrels",
+    "Wall_Back_Exterior",
+    "Wall_Left_Lower",
+    "Wall_Left_FrontPier",
+    "Wall_Left_BackPier",
+    "Wall_Left_Header",
+    "Wall_Left_CreamClerestory",
+    "Wall_Left_Exterior",
+    "Win_ArchFrame",
+    "Win_Sill",
+    "Win_Mullion_H1",
+    "Win_Mullion_H2",
+    "Wall_Right_Back",
+    "Wall_Right_Exterior",
+    "Ceiling_WarmCreamSlab",
+    "Ceiling_CoralCove",
+    "Bulkhead_Olive",
+    "Bulkhead_YellowSoffit",
+    "Downlight_Trim_-1.62",
+    "Downlight_Trim_-0.82",
+    "Downlight_Trim_-0.02",
+    "Downlight_Trim_+0.78",
+    "Downlight_Trim_+1.58",
+    "Sign_Emblem_Outer",
+    "Sign_Emblem_Inner",
+    "Portal_CoralArch",
+    "Portal_AlcoveLiner",
+    "Portal_TopSpotTrim",
+    "Portal_OakStage",
+    "Counter_BottomSlab",
+    "Counter_TopSlab",
+    "Counter_SideL",
+    "Counter_SideR",
+    "Counter_BackBoard",
+    "Counter_CenterDiv",
+    "Counter_MidShelf_L",
+    "Counter_MidShelf_R",
+    "Cubby_CamRiser",
+    "Cubby_FilmCan",
+    "Cubby_FilmCap",
+    "Cubby_RetroCamera",
+    "Cubby_TT_Foot_-0.13_-0.10",
+    "Cubby_TT_Foot_-0.13_+0.10",
+    "Cubby_TT_Foot_+0.13_-0.10",
+    "Cubby_TT_Foot_+0.13_+0.10",
+    "Cubby_TT_Plinth",
+    "Cubby_TT_TopDeck",
+    "Cubby_TT_Platter",
+    "Cubby_TT_VinylLP",
+    "Cubby_TT_Spindle",
+    "Cubby_TT_GimbalBase",
+    "Cubby_TT_Counterweight",
+    "Cubby_TT_TonearmRod",
+    "Cubby_TT_Headshell",
+    "Cubby_TT_VolumeKnob",
+    "Cubby_TT_StartBtn",
+    "Cubby_BL_BookUp_0",
+    "Cubby_BL_BookUp_1",
+    "Cubby_BL_BookUp_2",
+    "Cubby_BL_BookUp_3",
+    "Cubby_BL_BookLean",
+    "Cubby_BL_BookStack_0",
+    "Cubby_BL_BookStack_1",
+    "Cubby_BL_BookStack_2",
+    "Cubby_BR_BookStack_0",
+    "Cubby_BR_BookStack_1",
+    "Cubby_BR_BookStack_2",
+    "Cubby_BR_BookUp_0",
+    "Cubby_BR_BookUp_1",
+    "Cubby_BR_BookUp_2",
+    "Cubby_BR_BookUp_3",
+    "Cubby_BR_BookLean",
+    "Wall_Baseboard_Back",
+    "Wall_Baseboard_Left",
+    "HeroTotem_ClayBase",
+    "HeroTotem_OakPillar",
+    "HeroTotem_YellowCollar",
+    "HeroTotem_BrassCup",
+    "HeroTotem_RingStem",
+    "HeroTotem_OrbitRing",
+    "HeroTotem_OrbitStar",
+    "VM_OakFrame_Left",
+    "VM_OakFrame_Right",
+    "VM_OakFrame_Top",
+    "VM_MainBody_Back",
+    "VM_MainBody_Base",
+    "VM_MainBody_TopHeader",
+    "VM_Awning_Stripe_0",
+    "VM_Awning_Valance_0",
+    "VM_Awning_Stripe_1",
+    "VM_Awning_Valance_1",
+    "VM_Awning_Stripe_2",
+    "VM_Awning_Valance_2",
+    "VM_Awning_Stripe_3",
+    "VM_Awning_Valance_3",
+    "VM_Awning_Stripe_4",
+    "VM_Awning_Valance_4",
+    "VM_Awning_Stripe_5",
+    "VM_Awning_Valance_5",
+    "VM_Awning_Stripe_6",
+    "VM_Awning_Valance_6",
+    "VM_Crest_Medallion",
+    "VM_Crest_Star",
+    "VM_MainBody_LeftWall",
+    "VM_RightPanel_Base",
+    "VM_Showcase_BackWall",
+    "VM_Showcase_TrimTop",
+    "VM_Showcase_TrimBot",
+    "VM_Showcase_TrimL",
+    "VM_Showcase_TrimR",
+    "VM_Shelf_1",
+    "VM_ShelfLip_1",
+    "VM_Shelf_2",
+    "VM_ShelfLip_2",
+    "VM_Shelf_3",
+    "VM_ShelfLip_3",
+    "VM_Shelf_4",
+    "VM_ShelfLip_4",
+    "VM_Screen_GoldBezel",
+    "VM_Dial_Base",
+    "VM_StarButton",
+    "VM_CoinSlot_Bezel",
+    "VM_CoinSlot_Hole",
+    "VM_Dispenser_Frame",
+    "VM_Dispenser_Flap",
+    "VM_Dispenser_Handle",
+    "Cab_LowerCabinet",
+    "Cab_SidePost_Front",
+    "Cab_SidePost_Back",
+    "Cab_YellowBack",
+    "Cab_TopCornice",
+    "Cab_MidDivider",
+    "Cab_Crown_Oak",
+    "Cab_Crown_Band",
+    "Cab_Crest_Disc",
+    "Cab_Crest_Star",
+    "Cab_Shelf_1",
+    "Cab_PedestalBase_000",
+    "Cab_PedestalNeck_000",
+    "Cab_PedestalBase_001",
+    "Cab_PedestalNeck_001",
+    "Cab_PedestalBase_002",
+    "Cab_PedestalNeck_002",
+    "Cab_PedestalBase_003",
+    "Cab_PedestalNeck_003",
+    "Cab_Shelf_2",
+    "Cab_PedestalBase_031",
+    "Cab_PedestalNeck_031",
+    "Cab_PedestalBase_081",
+    "Cab_PedestalNeck_081",
+    "Cab_PedestalBase_131",
+    "Cab_PedestalNeck_131",
+    "Cab_PedestalBase_251",
+    "Cab_PedestalNeck_251",
+    "Cab_Shelf_3",
+    "Cab_PedestalBase_011",
+    "Cab_PedestalNeck_011",
+    "Cab_PedestalBase_041",
+    "Cab_PedestalNeck_041",
+    "Cab_PedestalBase_141",
+    "Cab_PedestalNeck_141",
+    "Cab_PedestalBase_241",
+    "Cab_PedestalNeck_241",
+    "Table_TopOrangeRim",
+    "Table_TopOak",
+    "Table_BottomOrangeBase",
+    "Table_BottomDeck",
+    "Table_SideL",
+    "Table_SideR",
+    "Table_MidDiv1",
+    "Table_MidDiv2",
+    "Table_InnerShelfL",
+    "Table_CornerBumper_-1",
+    "Table_CornerBumper_+1",
+    "Table_GreenRiserBot",
+    "Table_GreenRiserTop",
+    "Table_GreenRiserCap",
+    "Table_OakDisplayBlock",
+    "Table_OakBlockKnob",
+    "Table_WoodStar",
+    "Stool_Base_1",
+    "Stool_Seat_1",
+    "Stool_Base_2",
+    "Stool_Seat_2",
+    "Credenza_OrangePlinth",
+    "Credenza_Body",
+    "Credenza_Knob_-0.46",
+    "Credenza_Knob_-0.02",
+    "Credenza_TopShelf",
+    "Credenza_PostF_-0.84",
+    "Credenza_PostB_-0.84",
+    "Credenza_PostF_+0.36",
+    "Credenza_PostB_+0.36",
+    "Credenza_ClothG_0",
+    "Credenza_ClothG_1",
+    "Credenza_ClothG_2",
+    "Credenza_ClothG_3",
+    "Credenza_ClothC_0",
+    "Credenza_ClothC_1",
+    "Credenza_ClothC_2",
+    "Credenza_ClothC_3",
+    "Credenza_GiftBox1",
+    "Credenza_GiftBox2",
+    "Credenza_GiftBox3",
+    "Pendant_Rod",
+    "Pendant_Cap",
+    "Pendant_Shade",
+    "Plant_Pot",
+    "Plant_Leaf_0",
+    "Plant_Leaf_1",
+    "Plant_Leaf_2",
+    "Plant_Leaf_3",
+    "Plant_Leaf_4",
+    "Plant_Leaf_5",
+    "Plant_Leaf_6"
+  ],
+  "gulu_balls": [
+    {
+      "id": "000",
+      "name": "VM_Top_HeroGuluBall",
+      "radius": 0.35,
+      "position": [
+        -1.56,
+        1.57,
+        -1.38
+      ],
+      "quaternion": [
+        0.0,
+        0.15932,
+        0.0,
+        0.98723
+      ]
+    },
+    {
+      "id": "000",
+      "name": "Cab_RealGulu_000",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        1.996,
+        -0.8
+      ],
+      "quaternion": [
+        0.0,
+        -0.58285,
+        0.0,
+        0.81258
+      ]
+    },
+    {
+      "id": "001",
+      "name": "Cab_RealGulu_001",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        1.996,
+        -0.34
+      ],
+      "quaternion": [
+        0.0,
+        -0.60298,
+        0.0,
+        0.79775
+      ]
+    },
+    {
+      "id": "002",
+      "name": "Cab_RealGulu_002",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        1.996,
+        0.18
+      ],
+      "quaternion": [
+        0.0,
+        -0.62274,
+        0.0,
+        0.78243
+      ]
+    },
+    {
+      "id": "003",
+      "name": "Cab_RealGulu_003",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        1.996,
+        0.64
+      ],
+      "quaternion": [
+        0.0,
+        -0.6421,
+        0.0,
+        0.76662
+      ]
+    },
+    {
+      "id": "031",
+      "name": "Cab_RealGulu_031",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        1.436,
+        -0.8
+      ],
+      "quaternion": [
+        0.0,
+        -0.58285,
+        0.0,
+        0.81258
+      ]
+    },
+    {
+      "id": "081",
+      "name": "Cab_RealGulu_081",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        1.436,
+        -0.34
+      ],
+      "quaternion": [
+        0.0,
+        -0.60298,
+        0.0,
+        0.79775
+      ]
+    },
+    {
+      "id": "131",
+      "name": "Cab_RealGulu_131",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        1.436,
+        0.18
+      ],
+      "quaternion": [
+        0.0,
+        -0.62274,
+        0.0,
+        0.78243
+      ]
+    },
+    {
+      "id": "251",
+      "name": "Cab_RealGulu_251",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        1.436,
+        0.64
+      ],
+      "quaternion": [
+        0.0,
+        -0.6421,
+        0.0,
+        0.76662
+      ]
+    },
+    {
+      "id": "011",
+      "name": "Cab_RealGulu_011",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        0.876,
+        -0.8
+      ],
+      "quaternion": [
+        0.0,
+        -0.58285,
+        0.0,
+        0.81258
+      ]
+    },
+    {
+      "id": "041",
+      "name": "Cab_RealGulu_041",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        0.876,
+        -0.34
+      ],
+      "quaternion": [
+        0.0,
+        -0.60298,
+        0.0,
+        0.79775
+      ]
+    },
+    {
+      "id": "141",
+      "name": "Cab_RealGulu_141",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        0.876,
+        0.18
+      ],
+      "quaternion": [
+        0.0,
+        -0.62274,
+        0.0,
+        0.78243
+      ]
+    },
+    {
+      "id": "241",
+      "name": "Cab_RealGulu_241",
+      "radius": 0.118,
+      "position": [
+        1.98,
+        0.876,
+        0.64
+      ],
+      "quaternion": [
+        0.0,
+        -0.6421,
+        0.0,
+        0.76662
+      ]
+    }
+  ],
+  "screen_hotspot": {
+    "position": [
+      1.2,
+      1.44,
+      -1.387
+    ],
+    "mesh_names": [
+      "VM_Screen_UI",
+      "VM_Screen_GoldBezel",
+      "VM_RightPanel_Base"
+    ]
+  },
+  "cameras": {
+    "Hero_Camera": {
+      "position": [
+        0.58,
+        1.92,
+        4.72
+      ],
+      "target": [
+        -0.18,
+        1.38,
+        -0.35
+      ],
+      "fov": 38.5
+    },
+    "Cabinet_Camera": {
+      "position": [
+        -0.52,
+        1.5,
+        -0.08
+      ],
+      "target": [
+        1.98,
+        1.48,
+        -0.08
+      ],
+      "fov": 53.0
+    },
+    "Closeup_Camera": {
+      "position": [
+        0.72,
+        1.24,
+        0.82
+      ],
+      "target": [
+        0.72,
+        1.24,
+        -1.42
+      ],
+      "fov": 47.0
+    },
+    "Counter_Camera": {
+      "position": [
+        -0.66,
+        0.44,
+        -0.18
+      ],
+      "target": [
+        -0.66,
+        0.42,
+        -1.72
+      ],
+      "fov": 42.0
+    },
+    "Stargate_Camera": {
+      "position": [
+        -0.64,
+        1.44,
+        -0.06
+      ],
+      "target": [
+        -0.64,
+        1.44,
+        -1.96
+      ],
+      "fov": 44.0
+    },
+    "Table_Camera": {
+      "position": [
+        -1.72,
+        1.38,
+        2.45
+      ],
+      "target": [
+        0.02,
+        0.72,
+        0.35
+      ],
+      "fov": 36.0
+    },
+    "Screen_Camera": {
+      "position": [
+        1.18,
+        1.44,
+        -0.08
+      ],
+      "target": [
+        1.2,
+        1.44,
+        -1.39
+      ],
+      "fov": 27.0
+    }
+  }
+}
