@@ -3,13 +3,13 @@ import { GLTFLoader } from './lib/GLTFLoader.js';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { createMaterialFactory } from './game-materials.js';
 import { PostProcessing } from './postprocessing.js?v=15';
-import { getPackById, getSpiritById, loadAllSpirits, getAllSpiritsCount, getFoilMeta } from './pack-catalog.js?v=4';
+import { getPackById, getSpiritById, loadAllSpirits, getAllSpiritsCount, getFoilMeta } from './pack-catalog.js?v=5';
 import { initArcShop } from './arc-shop.js?v=12';
-import { initBackpackUI } from './backpack-ui.js?v=30';
-import { createSpiritInspectStage } from './spirit-3d.js?v=11';
+import { initBackpackUI } from './backpack-ui.js?v=31';
+import { createSpiritInspectStage } from './spirit-3d.js?v=13';
 import { initMusicPlayer } from './music-player.js?v=4';
 import { initStargatePhotoWall } from './photo-wall.js?v=3';
-import { initShopPet } from './shop-pet.js?v=4';
+import { initShopPet } from './shop-pet.js?v=5';
 import { loadProtectedGLB } from './asset-vault.js?v=1';
 
 const canvas = document.getElementById('scene');

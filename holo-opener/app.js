@@ -1,5 +1,5 @@
-import { getPackById, drawPackCards, loadAllSpirits } from '../pack-catalog.js?v=4';
-import { createCard3DStage, createSpiritInspectStage } from '../spirit-3d.js?v=9';
+import { getPackById, drawPackCards, loadAllSpirits } from '../pack-catalog.js?v=5';
+import { createCard3DStage, createSpiritInspectStage } from '../spirit-3d.js?v=13';
 
 const $ = s => document.querySelector(s);
 const scene = $('#scene'), pack = $('#pack'), flap = $('#flap'), hit = $('#hit'), ground = $('#ground');

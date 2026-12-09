@@ -313,6 +313,35 @@ export const PACK_CATALOG = [
   },
 ];
 
+// Direct mapping from the 16 starter/featured pack IDs to their real 706-library { dir, asset }
+// so featured hero cards load directly from /pet-files/ (local) or Cloudflare Worker B2 Vault (GitHub Pages)
+// without ever needing the legacy assets/spirits_3d/ fallback directory!
+const PACK_HERO_MODEL_MAP = {
+  shuilanlan:    { dir: '008-水蓝蓝', asset: 'Wat_ShuiLanLan1_001' },
+  huohua:        { dir: '005-火花',   asset: 'Fir_XiaoHuoMiao1_001' },
+  miaomiao:      { dir: '002-喵喵',   asset: 'Gra_MiaoMiao1_001' },
+  emoding:       { dir: '030-恶魔叮', asset: 'Dem_EMoDing1_001' },
+  dimo_fire:     { dir: '001-迪莫',   asset: 'Fir_DiMo2_001' },
+  dimo_water:    { dir: '001-迪莫',   asset: 'Wat_DiMo2_001' },
+  shuiling:      { dir: '008-水蓝蓝', asset: 'Wat_ShuiLanLan3_001' },
+  huoshen:       { dir: '005-火花',   asset: 'Fir_XiaoHuoMiao3_001' },
+  molimao:       { dir: '002-喵喵',   asset: 'Gra_MiaoMiao3_001' },
+  bobo:          { dir: '008-水蓝蓝', asset: 'Wat_ShuiLanLan2_001' },
+  miaowu:        { dir: '002-喵喵',   asset: 'Gra_MiaoMiao2_001' },
+  yanhuo:        { dir: '005-火花',   asset: 'Fir_XiaoHuoMiao2_001' },
+  shiny_huoshen: { dir: '005-火花',   asset: 'Fir_XiaoHuoMiaoBo_001' },
+  crown_cat:     { dir: '002-喵喵',   asset: 'Gra_MiaoMiaoBo_001' },
+  hat_miaomiao:  { dir: '002-喵喵',   asset: 'Gra_MiaoMiao3_002' },
+  hat_huohua:    { dir: '001-迪莫',   asset: 'Lig_DiMo1_001' },
+};
+for (const p of PACK_CATALOG) {
+  const m = PACK_HERO_MODEL_MAP[p.id];
+  if (m) {
+    p.dir = m.dir;
+    p.asset = m.asset;
+  }
+}
+
 export function getPackById(id) {
   return PACK_CATALOG.find(p => p.id === id) || PACK_CATALOG[0];
 }

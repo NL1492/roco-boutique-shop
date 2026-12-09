@@ -1,5 +1,5 @@
-import { PACK_CATALOG, getPackById, getSpiritById, getAllSpiritsCount, getFoilMeta } from './pack-catalog.js?v=4';
-import { createBackpack3DPreview } from './spirit-3d.js?v=9';
+import { PACK_CATALOG, getPackById, getSpiritById, getAllSpiritsCount, getFoilMeta } from './pack-catalog.js?v=5';
+import { createBackpack3DPreview } from './spirit-3d.js?v=13';
 
 // Build a clean Storybook Journal Backpack UI matching the user's exact reference design:
 // - Bottom-right backpack button alternating between backpack_1.webp & backpack_2.webp on every page visit

@@ -1,5 +1,5 @@
 import * as THREE from './lib/three.module.js';
-import { loadUEPetInstance } from './spirit-3d.js?v=12';
+import { loadUEPetInstance } from './spirit-3d.js?v=13';
 
 const ACTIVE_PET_KEY = 'roco_active_shop_pet_v1';
 const FLOOR_Y = 0.008;
