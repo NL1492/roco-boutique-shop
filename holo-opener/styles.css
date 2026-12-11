@@ -469,3 +469,29 @@ i { font-style: normal; }
   color: rgba(214, 232, 255, 0.75);
   letter-spacing: 0.04em;
 }
+
+/* Mobile safe-area & compact controls for pack tearing */
+@media (max-width: 640px) {
+  .top-bar {
+    padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+  }
+  .badge-name { font-size: 14px; }
+  .badge-kicker { font-size: 9px; }
+  .tear-tip {
+    width: 88vw;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 8px 14px;
+  }
+  .result-bar {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    gap: 10px;
+    width: 92vw;
+    justify-content: center;
+  }
+  .action-btn {
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+}

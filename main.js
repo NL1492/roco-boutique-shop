@@ -1101,6 +1101,7 @@ function handleResize() {
   const w = window.innerWidth, h = window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
+  camera.fov = camera.aspect < 0.85 ? Math.min(56, 38.5 + (0.85 - camera.aspect) * 34) : 38.5;
   camera.updateProjectionMatrix();
   const sz = renderer.getDrawingBufferSize(new THREE.Vector2());
   post.resize(sz.x, sz.y);

@@ -436,13 +436,45 @@
 
 @media (max-width: 900px) {
   .pcf-top-info { display: none; }
+  .pcf-back-btn {
+    top: max(14px, env(safe-area-inset-top));
+    left: max(14px, env(safe-area-inset-left));
+    padding: 8px 14px;
+    font-size: 13px;
+  }
   .pcf-mode-btn {
-    top: 22px;
-    right: 20px;
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
     transform: none;
     min-width: auto;
     padding: 8px 14px;
   }
   .pcf-mode-btn:hover { transform: translateY(-1px); }
   .pcf-mode-sub { display: none; }
+}
+
+@media (max-width: 540px) {
+  .pcf-card {
+    width: min(84vw, 316px);
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .pcf-card-inner { padding: 10px 10px 9px; }
+  .pcf-card-name { font-size: 17px; }
+  .pcf-card-hp { font-size: 18px; }
+  .pcf-controls-bar {
+    width: 94vw;
+    padding: 8px 10px;
+    gap: 8px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .pcf-hint {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 90vw;
+    white-space: normal;
+    text-align: center;
+    font-size: 11px;
+  }
 }
