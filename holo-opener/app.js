@@ -1,4 +1,4 @@
-import { getPackById, drawPackCards, loadAllSpirits } from '../pack-catalog.js?v=5';
+﻿import { getPackById, drawPackCards, loadAllSpirits } from '../pack-catalog.js?v=6';
 import { createCard3DStage, createSpiritInspectStage, preloadSpiritAssets } from '../spirit-3d.js?v=15';
 
 const $ = s => document.querySelector(s);

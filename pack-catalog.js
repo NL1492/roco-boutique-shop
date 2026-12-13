@@ -408,27 +408,36 @@ export function rollFoilEffect() {
   return FOIL_EFFECTS['rainbow-holo'];
 }
 
-// Build a 5-card booster draw: 4 random 3D models from the FULL 706-spirit library + 1 featured pack hero,
-// each card independently rolling its holographic foil finish by the 50/20/20/5/5 probability table!
+// Build a 5-card booster draw: ALL 5 cards are randomly drawn from the FULL 706-spirit library.
+// The pack's themed spirit is NOT guaranteed anymore; it only has a small bonus chance
+// (PACK_HERO_BONUS_CHANCE) to replace one random slot, so every pack feels different!
+// Each card independently rolls its holographic foil finish by the 50/20/20/5/5 probability table.
+const PACK_HERO_BONUS_CHANCE = 0.10;
+
 export function drawPackCards(packId) {
   const hero = getPackById(packId);
-  const pool = allSpiritsList.length >= 8
-    ? allSpiritsList.filter(s => s.spirit !== hero.spirit)
-    : PACK_CATALOG.filter(p => p.id !== hero.id);
+  const pool = allSpiritsList.length >= 8 ? allSpiritsList : PACK_CATALOG;
 
-  // Pick 4 distinct random spirits across the full 706-model library
+  // Pick 5 distinct random spirits (by spirit name) across the full library
   const picks = [];
-  const usedNames = new Set([hero.spirit]);
+  const usedNames = new Set();
   let guard = 0;
-  while (picks.length < 4 && guard < 120 && pool.length > 0) {
+  while (picks.length < 5 && guard < 400 && pool.length > 0) {
     guard++;
     const cand = pool[Math.floor(Math.random() * pool.length)];
     if (!cand || usedNames.has(cand.spirit)) continue;
     usedNames.add(cand.spirit);
     picks.push(cand);
   }
-  while (picks.length < 4) {
-    picks.push(PACK_CATALOG[picks.length % PACK_CATALOG.length]);
+  while (picks.length < 5) {
+    picks.push(PACK_CATALOG[Math.floor(Math.random() * PACK_CATALOG.length)]);
+  }
+
+  // Small bonus chance: the pack's themed spirit replaces one random slot
+  let heroSlot = -1;
+  if (hero && Math.random() < PACK_HERO_BONUS_CHANCE) {
+    heroSlot = Math.floor(Math.random() * 5);
+    picks[heroSlot] = hero;
   }
 
   const withFoil = (item, featured = false) => {
@@ -443,11 +452,5 @@ export function drawPackCards(packId) {
     };
   };
 
-  return [
-    withFoil(picks[0], false),
-    withFoil(picks[1], false),
-    withFoil(picks[2], false),
-    withFoil(picks[3], false),
-    withFoil(hero, true),
-  ];
+  return picks.map((p, i) => withFoil(p, i === heroSlot));
 }

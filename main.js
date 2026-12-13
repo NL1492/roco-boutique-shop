@@ -1,9 +1,9 @@
-import * as THREE from './lib/three.module.js';
+﻿import * as THREE from './lib/three.module.js';
 import { GLTFLoader } from './lib/GLTFLoader.js';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { createMaterialFactory } from './game-materials.js';
 import { PostProcessing } from './postprocessing.js?v=15';
-import { getPackById, getSpiritById, loadAllSpirits, getAllSpiritsCount, getFoilMeta } from './pack-catalog.js?v=5';
+import { getPackById, getSpiritById, loadAllSpirits, getAllSpiritsCount, getFoilMeta } from './pack-catalog.js?v=6';
 import { initArcShop } from './arc-shop.js?v=12';
 import { initBackpackUI } from './backpack-ui.js?v=33';
 import { createSpiritInspectStage } from './spirit-3d.js?v=15';

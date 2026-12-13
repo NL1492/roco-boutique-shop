@@ -1,4 +1,4 @@
-import { PACK_CATALOG, getPackById, getSpiritById, getAllSpiritsCount, getFoilMeta } from './pack-catalog.js?v=5';
+﻿import { PACK_CATALOG, getPackById, getSpiritById, getAllSpiritsCount, getFoilMeta } from './pack-catalog.js?v=6';
 import { createBackpack3DPreview } from './spirit-3d.js?v=15';
 
 // Build a clean Storybook Journal Backpack UI matching the user's exact reference design:
